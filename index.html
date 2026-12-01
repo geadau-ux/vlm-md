@@ -698,6 +698,26 @@ html[data-theme="dark"] .tipx::after{background:color-mix(in srgb,var(--tc) 22%,
 .split.md .sp-b:hover{background:var(--tool);color:#fff}
 .split.md .sp-b.done{border-color:var(--line);color:var(--muted);box-shadow:none}
 .split.inc{margin:14px 22px 0}
+.panehead{gap:8px;flex-wrap:wrap}
+.ph-acts{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.pbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;font:700 13px var(--sans);border-radius:9px;border:1.5px solid color-mix(in srgb,var(--tool) 55%,transparent);background:var(--tool-soft);color:var(--tool-ink);cursor:pointer;transition:.15s}
+.pbtn:hover{border-color:var(--tool);transform:translateY(-1px)}
+.pbtn.word{background:var(--tool);color:#fff;border-color:var(--tool);box-shadow:0 2px 0 color-mix(in srgb,var(--tool) 60%,#000)}
+.pbtn.word:hover{filter:brightness(1.08)}
+.edhint{margin:12px 22px 0;font-size:13.5px;color:var(--muted)}
+.edhint kbd{white-space:nowrap}
+.preview[contenteditable="true"]{outline:none;cursor:text}
+.preview[contenteditable="true"]:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--tool) 45%,transparent)}
+.preview .ggb[contenteditable="false"]{cursor:default}
+#md.synced{box-shadow:0 0 0 2px color-mix(in srgb,var(--tool) 60%,transparent);transition:box-shadow .2s}
+/* D-1／D-2 標頭對齊 */
+#benchView .panehead{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;min-height:44px;padding-top:6px;padding-bottom:6px}
+#benchView .panehead>span:first-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#benchView .ph-acts{flex:none;flex-wrap:nowrap;gap:6px;margin-left:0}
+#benchView .ph-acts .pbtn,#benchView .ph-acts .clrbtn{height:32px;padding:0 12px;font-size:13px;border-radius:9px;box-sizing:border-box;box-shadow:none;animation:none}
+#benchView .ph-acts .clrbtn{border-width:1.5px}
+body.bsample #benchView #clearMd{box-shadow:0 0 0 3px color-mix(in srgb,var(--tool) 25%,transparent)}
+@media (max-width:1180px){#benchView .panehead{flex-wrap:wrap}#benchView .ph-acts{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -823,7 +843,6 @@ html[data-theme="dark"] .tipx::after{background:color-mix(in srgb,var(--tc) 22%,
           <button class="btn sm" id="fixMd">✨ 一鍵修復斷行與公式</button>
           <a class="btn sm ggball hidden" id="ggbAll" href="https://www.geogebra.org/classic" target="_blank" rel="noopener">📐 GeoGebra</a>
           <button class="btn sm" id="dlMd">💾 下載（.md）</button>
-          <button class="btn sm solid" id="copyMd">📑 複製 Markdown</button>
         </div>
       </div>
       <div class="split md" id="mdSplitBox">
@@ -836,13 +855,14 @@ html[data-theme="dark"] .tipx::after{background:color-mix(in srgb,var(--tc) 22%,
         <span class="bg-ic">💡</span>
         <span class="bg-t" id="bgText"></span>
       </div>
+      <div class="edhint">✏️ 左右兩邊都可以直接修改，另一邊會即時更新。右邊選取文字後按 <kbd>⌘B</kbd>／<kbd>Ctrl+B</kbd> 變粗體、<kbd>⌘I</kbd>／<kbd>Ctrl+I</kbd> 變斜體。</div>
       <div class="panes">
         <div class="pane">
-          <div class="panehead"><span><span class="blk sm">D-1</span>📝 Markdown 原始碼（貼上 AI 回傳的內容）</span><button type="button" class="clrbtn" id="clearMd">🧹 清空內容</button></div>
+          <div class="panehead"><span><span class="blk sm">D-1</span>📝 Markdown 原始碼</span><span class="ph-acts"><button type="button" class="pbtn" id="copySrc">📑 複製原始碼</button><button type="button" class="clrbtn" id="clearMd">🧹 清空內容</button></span></div>
           <textarea id="md" spellcheck="false" placeholder="請將 AI 轉譯出來的 Markdown 貼在此處，可即時預覽表格與單行考題排版、一鍵修復斷行，或下載成 .md 檔案…"></textarea>
         </div>
         <div class="pane">
-          <div class="panehead"><span><span class="blk sm">D-2</span>👁️ 即時預覽（表格、標題、填空線）</span></div>
+          <div class="panehead"><span><span class="blk sm">D-2</span>👁️ 即時預覽（排版）</span><span class="ph-acts"><button type="button" class="pbtn" id="copyPlain">📄 複製文字</button><button type="button" class="pbtn word" id="copyWord">📝 複製到 Word</button></span></div>
           <div class="preview" id="preview"></div>
         </div>
       </div>
@@ -1376,19 +1396,30 @@ function inline(t){
   t = t.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
   t = t.replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>");
   t = t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
-  t = t.replace(/\$\$([^$]+)\$\$/g,'<code>$1</code>').replace(/\$([^$\n]+)\$/g,'<code>$1</code>');
+  t = t.replace(/\$\$([^$]+)\$\$/g,'<code class="m2">$1</code>').replace(/\$([^$\n]+)\$/g,'<code class="m1">$1</code>');
   t = t.replace(/\u0000(\d+)\u0000/g,(m,i)=>"<code>"+codes[i]+"</code>");
   return t;
 }
-function md2html(src){
+function md2html(src,map){
   const L = src.replace(/\r/g,"").split("\n"); let i=0, html="";
   const isTable = k => /^\s*\|/.test(L[k]||"") && /^\s*\|?\s*:?-{2,}/.test(L[k+1]||"");
+  /* map：記錄每個頂層區塊的原始 Markdown，D-2 編修時沒動到的區塊原文保留 */
+  let mI=0, mLen=0, out="";
+  let gap=0;
+  const flush=()=>{ if(!map) return;
+    if(html.length>mLen){ const k=map.length; let a=mI; while(a<i && !L[a].trim()) a++;
+      map.push(L.slice(a,i).join("\n").replace(/\s+$/,"")); map.sep=map.sep||[]; map.sep[k]="\n".repeat(gap+(a-mI)+1);
+      out+=html.slice(mLen).replace(/^<(\w+)/,`<$1 data-b="${k}"`); mLen=html.length; gap=0;
+      let e=i; while(e>a && !L[e-1].trim()){ e--; gap++; } }
+    else gap+=i-mI;
+    mI=i; };
   while(i<L.length){
+    flush();
     const line = L[i];
     let fm=line.match(/^\s*(```|~~~)\s*([\w-]*)/);
     if(fm){ const mk=fm[1], lang=(fm[2]||"").toLowerCase(); let buf=[]; i++; while(i<L.length && !new RegExp("^\\s*"+mk).test(L[i])) buf.push(L[i++]); i++;
       if(lang==="geogebra"||lang==="ggb"){ const cmds=buf.map(x=>x.trim()).filter(Boolean); GGB_BLOCKS.push(cmds);
-        html+=`<div class="ggb"><div class="ggbh"><span>📐 GeoGebra 重建指令（${cmds.length} 行）</span><a class="ggbbtn" href="${GGB_URL}" target="_blank" rel="noopener" data-ggb="${GGB_BLOCKS.length-1}">複製並開啟 GeoGebra ↗</a></div><pre><code>${esc(cmds.join("\n"))}</code></pre></div>`; }
+        html+=`<div class="ggb" contenteditable="false"><div class="ggbh"><span>📐 GeoGebra 重建指令（${cmds.length} 行）</span><a class="ggbbtn" href="${GGB_URL}" target="_blank" rel="noopener" data-ggb="${GGB_BLOCKS.length-1}">複製並開啟 GeoGebra ↗</a></div><pre><code>${esc(cmds.join("\n"))}</code></pre></div>`; }
       else html+="<pre><code>"+esc(buf.join("\n"))+"</code></pre>";
       continue; }
     if(/^\s*$/.test(line)){ i++; continue; }
@@ -1415,6 +1446,7 @@ function md2html(src){
     while(i<L.length && L[i].trim() && !/^(#|>|```|~~~|\s*\||\s*([-*+]|\d+[.)])\s)/.test(L[i])) buf.push(L[i++]);
     html+="<p>"+buf.map(inline).join("<br>")+"</p>";
   }
+  if(map){ flush(); return out; }
   return html;
 }
 const GGB_URL="https://www.geogebra.org/classic";
@@ -1442,7 +1474,9 @@ function updateGuide(){
 }
 function renderPreview(){
   GGB_BLOCKS=[];
-  $("preview").innerHTML = mdBox.value.trim() ? md2html(mdBox.value) : '<p class="ph">左側貼上 Markdown 後，這裡會即時顯示渲染結果。</p>';
+  const pv=$("preview");
+  if(mdBox.value.trim()){ PVMAP=[]; pv.innerHTML=md2html(mdBox.value,PVMAP); pv.contentEditable="true"; snapPV(); }
+  else { PVMAP=[]; pv.innerHTML='<p class="ph">左側貼上 Markdown 後，這裡會即時顯示渲染結果。</p>'; pv.contentEditable="false"; }
   const n=GGB_BLOCKS.reduce((a,b)=>a+b.length,0), gb=$("ggbAll");
   gb.classList.toggle("hidden",!n); gb.innerHTML="📐 GeoGebra 指令（"+n+" 行）↗";
   updateGuide();
@@ -1738,7 +1772,7 @@ function renderMdSplit(){
   if(!t.trim()){ MDSEGS=[]; L.innerHTML='<div class="sp-ok">D-1 目前是空的，貼上 AI 回傳的內容後就會自動計算。</div>'; return; }
   MDSEGS=splitMd(t,lim);
   const key=lim+"|"+t; if(key!==mdKey){ mdKey=key; mdDone=new Set(); }
-  if(MDSEGS.length===1){ L.innerHTML=`<div class="sp-ok">✓ 共 ${t.length.toLocaleString()} 字元，沒有超過 ${lim.toLocaleString()} 字元，不需分段，直接按「📑 複製 Markdown」即可。</div>`; return; }
+  if(MDSEGS.length===1){ L.innerHTML=`<div class="sp-ok">✓ 共 ${t.length.toLocaleString()} 字元，沒有超過 ${lim.toLocaleString()} 字元，不需分段，直接按 D-1 的「📑 複製原始碼」即可。</div>`; return; }
   L.innerHTML=`<div class="sp-info">共 ${t.length.toLocaleString()} 字元，已分成 <b>${MDSEGS.length} 段</b>。依序複製、貼上送出，再複製下一段。</div><div class="sp-btns">`+
     MDSEGS.map((x,i)=>`<button type="button" class="sp-b${mdDone.has(i)?" done":""}" data-i="${i}">${mdDone.has(i)?"✓ ":"📑 "}複製第 ${i+1} 段<small>${x.length.toLocaleString()} 字</small></button>`).join("")+`</div>`;
 }
@@ -1819,7 +1853,104 @@ $("tabBench").onclick=()=>setView("bench");
 $("loadTpl").onclick=()=>{ loadSample(); toast("已載入「"+cur().s.n+"」範例"); };
 $("fixMd").onclick=()=>{ if(!mdBox.value.trim()) return toast("請先貼上 Markdown 內容"); const before=mdBox.value; mdBox.value=fixMarkdown(before,{unicodeInline:DOMAINS[dIdx].base!=="teach"}); renderPreview(); toast(before===mdBox.value?"沒有需要修復的地方 👍":"已修復斷行與公式！"); };
 $("dlMd").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可下載"); download(safeName(cur().s.n)+"_轉譯結果.md",mdBox.value); };
-$("copyMd").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可複製"); copyText(mdBox.value,"已複製 Markdown 至剪貼簿！"); };
+
+/* ===== D-2 可編輯：回寫到 D-1 ===== */
+var PVMAP=[], PVSNAP=[], PVSEP=[];
+function snapPV(){ const pv=$("preview"); PVSNAP=[]; PVSEP=PVMAP.sep||[]; [...pv.children].forEach(c=>{ const b=c.dataset.b; if(b!=null) PVSNAP[+b]=c.innerHTML; }); }
+function inl(node){
+  let o="";
+  node.childNodes.forEach(n=>{
+    if(n.nodeType===3){ o+=n.nodeValue.replace(/\u00a0/g," "); return; }
+    if(n.nodeType!==1) return;
+    const t=n.tagName.toLowerCase(), c=inl(n);
+    if(t==="br") o+="\n";
+    else if(t==="strong"||t==="b") o+=c.trim()?"**"+c+"**":c;
+    else if(t==="em"||t==="i") o+=c.trim()?"*"+c+"*":c;
+    else if(t==="code") o+= n.classList.contains("m2")?"$$"+n.textContent+"$$" : n.classList.contains("m1")?"$"+n.textContent+"$" : "`"+n.textContent+"`";
+    else if(t==="a") o+="["+c+"]("+n.getAttribute("href")+")";
+    else if(t==="span"&&n.classList.contains("blank")) o+="＿＿＿＿＿＿";
+    else if(t==="div"||t==="p") o+=(o&&!o.endsWith("\n")?"\n":"")+c;
+    else o+=c;
+  });
+  return o;
+}
+function blk2md(el,orig){
+  const t=el.tagName.toLowerCase();
+  if(/^h[1-6]$/.test(t)) return "#".repeat(+t[1])+" "+inl(el).replace(/\n+/g," ").trim();
+  if(t==="hr") return "---";
+  if(t==="pre") return "```\n"+el.textContent.replace(/\n$/,"")+"\n```";
+  if(t==="blockquote") return [...el.children].map(blk2md).join("\n\n").split("\n").map(x=>"> "+x).join("\n") || "> "+inl(el);
+  if(t==="ul"||t==="ol"){ let k=0; return [...el.children].filter(li=>li.tagName==="LI").map(li=>{ k++;
+      const ind=" ".repeat(Math.round((parseFloat(li.style.marginLeft)||0)/8));
+      let tx=inl(li).replace(/\n+/g," ").trim(); if(li.classList.contains("task")) tx=tx.replace(/^☑\s?/,"[x] ").replace(/^☐\s?/,"[ ] ");
+      return ind+(t==="ol"?k+". ":"- ")+tx; }).join("\n"); }
+  if(t==="table"){
+    const rows=[...el.querySelectorAll("tr")].map(tr=>"| "+[...tr.children].map(td=>inl(td).replace(/\n+/g," ").replace(/\|/g,"\\|").trim()).join(" | ")+" |");
+    if(!rows.length) return "";
+    const n=el.querySelector("tr").children.length;
+    const os=(orig||"").split("\n")[1]||"", keep=/^\s*\|?\s*:?-{2,}/.test(os) && os.replace(/^\s*\||\|\s*$/g,"").split("|").length===n;
+    return [rows[0],keep?os:"| "+Array(n).fill("---").join(" | ")+" |",...rows.slice(1)].join("\n");
+  }
+  return inl(el).replace(/^\n+|\n+$/g,"");
+}
+let pvT=null;
+function pv2md(){
+  const pv=$("preview"), used=new Set(), items=[];
+  [...pv.childNodes].forEach(c=>{
+    if(c.nodeType===3){ if(c.nodeValue.trim()){ const p=document.createElement("p"); p.textContent=c.nodeValue; c.replaceWith(p); items.push({el:p,md:p.textContent.trim()}); } return; }
+    if(c.nodeType!==1) return;
+    const b=c.dataset.b;
+    if(b!=null && !used.has(b) && PVMAP[+b]!=null && c.innerHTML===PVSNAP[+b]){ used.add(b); items.push({el:c,md:PVMAP[+b],ob:+b,ix:+b}); return; }
+    const first=b!=null && !used.has(b), m=blk2md(c, first ? PVMAP[+b] : ""); if(b!=null) used.add(b);
+    if(m.trim()) items.push({el:c,md:m,ix:first?+b:null}); else c.removeAttribute("data-b");
+  });
+  return items;
+}
+$("preview").addEventListener("input",()=>{
+  clearTimeout(pvT);
+  pvT=setTimeout(()=>{
+    const items=pv2md();
+    // 區塊間距：前後都沒改動且原本相鄰，就沿用原本的空行
+    items.forEach((x,k)=>{ x.sep = k===0 ? "" : (x.ix!=null && items[k-1].ix===x.ix-1 && PVSEP[x.ix]) ? PVSEP[x.ix] : "\n\n"; });
+    const md=items.map(x=>x.sep+x.md).join("");
+    // 重新對照：每塊記下目前的 Markdown，未改動的區塊保留原文
+    PVMAP=[]; PVSNAP=[]; PVSEP=[];
+    items.forEach((x,k)=>{ x.el.dataset.b=k; PVMAP[k]=x.md; PVSNAP[k]=x.el.innerHTML; PVSEP[k]=x.sep; });
+    if(md===mdBox.value) return;
+    mdBox.value=md;
+    if(typeof updateGuide==="function") updateGuide();
+    mdBox.classList.add("synced"); clearTimeout(mdBox._f); mdBox._f=setTimeout(()=>mdBox.classList.remove("synced"),600);
+  },250);
+});
+/* 複製文字／複製到 Word */
+function wordHTML(){
+  const c=$("preview").cloneNode(true);
+  c.querySelectorAll("[data-b]").forEach(e=>e.removeAttribute("data-b"));
+  c.querySelectorAll(".ggb").forEach(g=>{ const cmds=[...g.querySelectorAll("pre code")].map(x=>x.textContent).join("\n"); const d=document.createElement("div");
+    d.innerHTML="<p><b>📐 GeoGebra 重建指令</b></p><pre style=\"font-family:Consolas,monospace;font-size:10.5pt;background:#f4f4f4;padding:6pt\">"+esc(cmds)+"</pre>"; g.replaceWith(d); });
+  c.querySelectorAll(".blank").forEach(b=>b.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
+  c.querySelectorAll("table").forEach(t=>t.setAttribute("style","border-collapse:collapse;width:100%;margin:6pt 0"));
+  c.querySelectorAll("th,td").forEach(x=>x.setAttribute("style","border:1px solid #888;padding:4pt 6pt;vertical-align:top"+(x.tagName==="TH"?";background:#eeeeee;font-weight:bold":"")));
+  c.querySelectorAll("blockquote").forEach(x=>x.setAttribute("style","border-left:3pt solid #999;margin:6pt 0;padding:2pt 10pt;color:#444"));
+  c.querySelectorAll("code").forEach(x=>{ if(x.parentElement.tagName!=="PRE") x.setAttribute("style","font-family:Consolas,monospace;background:#f2f2f2"); });
+  c.querySelectorAll("pre").forEach(x=>{ if(!x.getAttribute("style")) x.setAttribute("style","font-family:Consolas,monospace;font-size:10.5pt;background:#f4f4f4;padding:6pt;white-space:pre-wrap"); });
+  return '<html><head><meta charset="utf-8"></head><body style="font-family:\'Microsoft JhengHei\',\'PingFang TC\',sans-serif;font-size:12pt;line-height:1.6">'+c.innerHTML+"</body></html>";
+}
+function plainText(){ const c=$("preview").cloneNode(true); c.querySelectorAll(".ggbh").forEach(x=>x.remove()); c.querySelectorAll(".blank").forEach(b=>b.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
+  const box=document.createElement("div"); box.style.cssText="position:fixed;left:-9999px;top:0;white-space:normal"; box.appendChild(c); document.body.appendChild(box); const t=c.innerText; box.remove(); return t.replace(/\n{3,}/g,"\n\n").trim(); }
+async function copyRich(html,text,msg){
+  try{ if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]); toast(msg); return; } }catch(e){}
+  // 備援：選取隱藏區塊後複製（保留格式）
+  const box=document.createElement("div"); box.contentEditable="true"; box.style.cssText="position:fixed;left:-9999px;top:0;background:#fff;color:#000"; box.innerHTML=html; document.body.appendChild(box);
+  const r=document.createRange(); r.selectNodeContents(box); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} sel.removeAllRanges(); box.remove();
+  toast(ok?msg:"複製失敗，請在預覽中全選（⌘A／Ctrl+A）後手動複製");
+}
+$("copyWord").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可複製"); copyRich(wordHTML(),plainText(),"已複製！到 Word 按 ⌘V／Ctrl+V 貼上，會保留標題、粗體與表格"); };
+$("copyPlain").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可複製"); copyText(plainText(),"已複製純文字（不含 Markdown 符號）！"); };
+$("copySrc").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可複製"); copyText(mdBox.value,"已複製 Markdown 原始碼！"); };
+
 $("clearMd").onclick=()=>{ mdBox.value=""; renderPreview(); mdBox.focus(); };
 mdBox.addEventListener("input",renderPreview);
 $("preview").addEventListener("click",e=>{ const a=e.target.closest(".ggbbtn"); if(a) copyGgb(GGB_BLOCKS[+a.dataset.ggb]||[],a); });
