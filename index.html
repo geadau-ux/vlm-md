@@ -718,6 +718,15 @@ html[data-theme="dark"] .tipx::after{background:color-mix(in srgb,var(--tc) 22%,
 #benchView .ph-acts .clrbtn{border-width:1.5px}
 body.bsample #benchView #clearMd{box-shadow:0 0 0 3px color-mix(in srgb,var(--tool) 25%,transparent)}
 @media (max-width:1180px){#benchView .panehead{flex-wrap:wrap}#benchView .ph-acts{margin-left:auto}}
+.preview .svgb{border:1.5px solid #3f8f86;border-radius:12px;overflow:hidden;margin:12px 0;background:var(--card)}
+.preview .svgh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:rgba(63,143,134,.12);font-size:13px;font-weight:700;color:#2f6f68}
+html[data-theme="dark"] .preview .svgh{color:#9fd8d0}
+.preview .svgacts{display:inline-flex;gap:6px;flex-wrap:wrap}
+.preview .svgbtn{white-space:nowrap;padding:5px 10px;font:700 12.5px var(--sans);border-radius:8px;border:1.5px solid #3f8f86;background:var(--card);color:#2f6f68;cursor:pointer}
+.preview .svgbtn:hover{background:#3f8f86;color:#fff}
+.preview .svgview{background:#fff;padding:14px;text-align:center}
+.preview .svgview img{max-width:100%;height:auto;max-height:420px}
+.preview .svgview.bad{color:#a33;font-size:13px;text-align:left}
 </style>
 </head>
 <body>
@@ -944,6 +953,7 @@ const EXTRAS = [
  {id:"links",tip:"在文末列出所有引用的網址與參考資料。",label:"文末附原始連結清單",text:"- **保留原始連結清單**：文末整理所有引用的網址、參考資料與延伸閱讀連結。"},
  {id:"script",tip:"在最後附上完整口白逐字稿，依時間分段，只改錯字不改寫。",label:"文末附完整逐字稿",text:"- **文末附完整逐字稿**：於全文最後另立 `## 附錄：口白逐字稿`，依時間戳記分段，只修正錯別字，不改寫內容。"},
  /* ---- 科目建議 ---- */
+ {id:"svg",tip:"數學圖形會多附一段 SVG 圖檔程式碼；在工作台會直接顯示成圖，可複製 SVG，或下載 SVG／PNG 圖檔放進講義、簡報。",label:"圖形附 SVG 圖檔",text:"- **圖形附 SVG 圖檔**：每個幾何圖形、函數圖或統計圖之後，附上一段可直接顯示的 SVG 程式碼，放在以 `~~~svg` 開頭、`~~~` 結尾的區塊中（用 ~~~ 以免與外層程式碼區塊衝突）。規格：完整的 `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"...\">`、白色背景、黑色線條，標示點名、長度、角度與直角記號，文字使用 sans-serif；不使用外部圖片、字型與 script；比例依題目條件繪製。"},
  {id:"ggb",tip:"數學圖形會多附一段 GeoGebra 指令；之後在工作台按「複製並開啟 GeoGebra」，貼上就能畫出同一張圖。",label:"圖形附 GeoGebra 重建指令",text:"- **圖形附 GeoGebra 重建指令**：每個函數或幾何圖形後，附上可在 GeoGebra 重建該圖的指令。請放在以 `~~~geogebra` 開頭、`~~~` 結尾的區塊中（用 ~~~ 以免與外層程式碼區塊衝突），每行一個指令，使用 GeoGebra 英文指令語法，例如 `A=(0,0)`、`f(x)=x^2-2x`、`Polygon(A,B,C)`，不要加註解或編號。"},
  {id:"unit",tip:"數值保留原本的單位與有效位數，並在文末列出單位換算。",label:"單位與有效數字檢核",text:"- **單位與有效數字檢核**：所有數值保留原始有效位數與單位，並於文末列出文中出現的單位換算關係。"},
  {id:"era",tip:"年代同時標示西元與民國（或朝代年號），方便跨科對照。",label:"年代西元／民國對照",text:"- **年代西元／民國對照**：所有年代同時標示西元與民國（或朝代年號），方便跨科對照。"},
@@ -985,8 +995,8 @@ const EXTRAS = [
 const COMMON = ["page","gloss","quiz","tw","plain","summary","table","imgdesc","mindmap","pii","noguess","qans"];
 const DOMAIN_CHIPS = {teach:["gloss","quiz","myth"],exam:["score","point"],assess:["code","gap"],admin:["todo","tldr"],web:["gloss","links"],video:["script"],emo:["emoarc","emoword","sel","care"]};
 const SUBJECT_CHIPS = {
- teach:[["ggb"],["unit"],["era"],["zhuyin"],["trans"],["pron"],["artinfo"],["safety"],["codecmt"],["views"],["zhuyin"]],
- exam:[["ggb"],["unit"],["cite"],["listen"],["era"],["srcmap"],["zhuyin"]],
+ teach:[["ggb","svg"],["unit"],["era"],["zhuyin"],["trans"],["pron"],["artinfo"],["safety"],["codecmt"],["views"],["zhuyin"]],
+ exam:[["ggb","svg"],["unit"],["cite"],["listen"],["era"],["srcmap"],["zhuyin"]],
  assess:[["diff"],["score"],["stu"],["blank"],["diff"]],
  admin:[["date"],["kpi"],["date"],["sum"],["date"]],
  web:[["script"],["quiz","verify"],["quiz"],["quiz"],["amend"]],
@@ -1023,6 +1033,25 @@ V=(1,-1)
 A=(0,0)
 B=(2,0)
 a: x=1
+~~~
+
+~~~svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" font-family="sans-serif" font-size="14">
+<rect width="360" height="320" fill="#fff"/>
+<line x1="20" y1="230" x2="345" y2="230" stroke="#000" stroke-width="1.5"/>
+<line x1="100" y1="305" x2="100" y2="15" stroke="#000" stroke-width="1.5"/>
+<polygon points="345,230 337,226 337,234" fill="#000"/>
+<polygon points="100,15 96,23 104,23" fill="#000"/>
+<text x="338" y="250">x</text><text x="108" y="22">y</text>
+<line x1="160" y1="20" x2="160" y2="305" stroke="#555" stroke-dasharray="5,4"/>
+<path d="M58.0,116.6 L61.0,126.6 L64.0,136.4 L67.0,145.8 L70.0,155.0 L73.0,163.8 L76.0,172.4 L79.0,180.7 L82.0,188.6 L85.0,196.2 L88.0,203.6 L91.0,210.7 L94.0,217.4 L97.0,223.8 L100.0,230.0 L103.0,235.8 L106.0,241.4 L109.0,246.7 L112.0,251.6 L115.0,256.2 L118.0,260.6 L121.0,264.6 L124.0,268.4 L127.0,271.9 L130.0,275.0 L133.0,277.9 L136.0,280.4 L139.0,282.6 L142.0,284.6 L145.0,286.2 L148.0,287.6 L151.0,288.6 L154.0,289.4 L157.0,289.9 L160.0,290.0 L163.0,289.9 L166.0,289.4 L169.0,288.6 L172.0,287.6 L175.0,286.2 L178.0,284.6 L181.0,282.6 L184.0,280.4 L187.0,277.9 L190.0,275.0 L193.0,271.8 L196.0,268.4 L199.0,264.6 L202.0,260.6 L205.0,256.2 L208.0,251.6 L211.0,246.6 L214.0,241.4 L217.0,235.9 L220.0,230.0 L223.0,223.8 L226.0,217.4 L229.0,210.7 L232.0,203.6 L235.0,196.2 L238.0,188.6 L241.0,180.6 L244.0,172.4 L247.0,163.8 L250.0,155.0 L253.0,145.9 L256.0,136.4 L259.0,126.6 L262.0,116.6" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="160" cy="290" r="4"/><circle cx="100" cy="230" r="4"/><circle cx="220" cy="230" r="4"/>
+<text x="168" y="308">V(1, −1)</text>
+<text x="36" y="250">A(0, 0)</text>
+<text x="230" y="250">B(2, 0)</text>
+<text x="166" y="34">x = 1</text>
+<text x="240" y="60">y = x² − 2x</text>
+</svg>
 ~~~
 
 ## 三、範例
@@ -1418,6 +1447,10 @@ function md2html(src,map){
     const line = L[i];
     let fm=line.match(/^\s*(```|~~~)\s*([\w-]*)/);
     if(fm){ const mk=fm[1], lang=(fm[2]||"").toLowerCase(); let buf=[]; i++; while(i<L.length && !new RegExp("^\\s*"+mk).test(L[i])) buf.push(L[i++]); i++;
+      if(lang==="svg"){ const code=buf.join("\n").trim(); SVG_BLOCKS.push(code); const k=SVG_BLOCKS.length-1, url=svgURL(code);
+        html+=`<div class="svgb" contenteditable="false" data-svg="${k}"><div class="svgh"><span>🖼️ SVG 圖形</span><span class="svgacts"><button type="button" class="svgbtn" data-act="copy">📑 複製 SVG</button><button type="button" class="svgbtn" data-act="svg">💾 下載 SVG</button><button type="button" class="svgbtn" data-act="png">🖼️ 下載 PNG</button></span></div>`+
+          (url?`<div class="svgview"><img alt="SVG 圖形" src="${url}"></div>`:`<div class="svgview bad">⚠️ 這段 SVG 有誤，無法顯示；可在 D-1 檢查程式碼。</div>`)+`</div>`;
+        continue; }
       if(lang==="geogebra"||lang==="ggb"){ const cmds=buf.map(x=>x.trim()).filter(Boolean); GGB_BLOCKS.push(cmds);
         html+=`<div class="ggb" contenteditable="false"><div class="ggbh"><span>📐 GeoGebra 重建指令（${cmds.length} 行）</span><a class="ggbbtn" href="${GGB_URL}" target="_blank" rel="noopener" data-ggb="${GGB_BLOCKS.length-1}">複製並開啟 GeoGebra ↗</a></div><pre><code>${esc(cmds.join("\n"))}</code></pre></div>`; }
       else html+="<pre><code>"+esc(buf.join("\n"))+"</code></pre>";
@@ -1450,7 +1483,33 @@ function md2html(src,map){
   return html;
 }
 const GGB_URL="https://www.geogebra.org/classic";
-let GGB_BLOCKS=[];
+let GGB_BLOCKS=[], SVG_BLOCKS=[];
+/* SVG：清除 script／事件屬性後轉成圖片網址（以 <img> 顯示，程式不會執行） */
+function cleanSvg(code){
+  try{
+    const d=new DOMParser().parseFromString(code,"image/svg+xml"), r=d.documentElement;
+    if(!r || r.nodeName.toLowerCase()!=="svg" || d.querySelector("parsererror")) return null;
+    r.querySelectorAll("script,foreignObject").forEach(e=>e.remove());
+    [r,...r.querySelectorAll("*")].forEach(e=>[...e.attributes].forEach(a=>{ if(/^on/i.test(a.name) || (/href$/i.test(a.name) && !/^#/.test(a.value))) e.removeAttribute(a.name); }));
+    if(!r.getAttribute("xmlns")) r.setAttribute("xmlns","http://www.w3.org/2000/svg");
+    return new XMLSerializer().serializeToString(r);
+  }catch(e){ return null; }
+}
+function svgURL(code){ const c=cleanSvg(code); return c ? "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c) : null; }
+function svgSize(c){ const r=new DOMParser().parseFromString(c,"image/svg+xml").documentElement, vb=(r.getAttribute("viewBox")||"").split(/[\s,]+/).map(Number);
+  let w=parseFloat(r.getAttribute("width"))||vb[2]||600, h=parseFloat(r.getAttribute("height"))||vb[3]||400; return {w,h}; }
+function svgToPng(code,scale){
+  return new Promise((res,rej)=>{ const c=cleanSvg(code); if(!c) return rej("bad");
+    const {w,h}=svgSize(c), k=scale||Math.max(2,Math.ceil(1600/Math.max(w,h))), im=new Image();
+    im.onload=()=>{ const cv=document.createElement("canvas"); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
+      const x=cv.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im,0,0,cv.width,cv.height);
+      cv.toBlob(b=>b?res({blob:b,url:cv.toDataURL("image/png")}):rej("png"),"image/png"); };
+    im.onerror=()=>rej("img"); im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c); });
+}
+async function saveBlob(name,blob){
+  const r=await window.vlmSave(name,blob); if(r==="saved"){ toast("已下載 "+name); return; } if(r==="declined"){ toast("已取消下載"); return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); toast("已下載 "+name);
+}
 function ggbPayload(cmds){
   // 多行指令包成 Execute，貼上一次即可全部建立；含雙引號時改為逐行
   if(cmds.length>1 && !cmds.some(c=>c.includes('"'))) return 'Execute({'+cmds.map(c=>'"'+c+'"').join(",")+'})';
@@ -1472,11 +1531,13 @@ function updateGuide(){
     ? '下方 <b>D-1 原始碼</b>與 <b>D-2 預覽</b>，目前顯示的是<mark class="k">「'+esc(cur().s.n)+'」轉譯範例</mark>，示範 AI 轉譯完成後的樣子。<br>要檢查自己的結果：<span class="nw">① 按下方 D-1 的<mark class="k">🧹 清空範例</mark></span> → <span class="nw">② 按 <kbd>⌘V</kbd>／<kbd>Ctrl+V</kbd> 貼上 AI 回傳的內容</span>'
     : '已清空 ✓ 在下方 D-1 點一下，按 <kbd>⌘V</kbd>／<kbd>Ctrl+V</kbd> <mark class="k">貼上 AI 回傳的內容</mark>，<span class="nw">右側會即時顯示排版</span>';
 }
+var SVG_PNG=[];
 function renderPreview(){
-  GGB_BLOCKS=[];
+  GGB_BLOCKS=[]; SVG_BLOCKS=[];
   const pv=$("preview");
   if(mdBox.value.trim()){ PVMAP=[]; pv.innerHTML=md2html(mdBox.value,PVMAP); pv.contentEditable="true"; snapPV(); }
   else { PVMAP=[]; pv.innerHTML='<p class="ph">左側貼上 Markdown 後，這裡會即時顯示渲染結果。</p>'; pv.contentEditable="false"; }
+  SVG_PNG=[]; SVG_BLOCKS.forEach((code,k)=>{ const c=cleanSvg(code); if(!c) return; const {w}=svgSize(c); svgToPng(code,2).then(r=>{ SVG_PNG[k]={url:r.url,w}; }).catch(()=>{}); });
   const n=GGB_BLOCKS.reduce((a,b)=>a+b.length,0), gb=$("ggbAll");
   gb.classList.toggle("hidden",!n); gb.innerHTML="📐 GeoGebra 指令（"+n+" 行）↗";
   updateGuide();
@@ -1485,6 +1546,7 @@ function renderPreview(){
 /* ============ 一鍵修復 ============ */
 function fixMarkdown(src,opts={}){
   let t = src.replace(/\r\n?/g,"\n");
+  const SVGK=[]; t=t.replace(/^[ \t]*(```|~~~)[ \t]*svg[^\n]*\n[\s\S]*?\n[ \t]*\1[ \t]*$/gm,m=>{ SVGK.push(m); return "\u0001SVG"+(SVGK.length-1)+"\u0001"; });
   // 去掉外層 ```markdown 包裹
   t = t.replace(/^\s*```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/,"$1");
   // 半形底線/反引號底線 → 6 個全形底線
@@ -1526,6 +1588,7 @@ function fixMarkdown(src,opts={}){
   t = t.replace(/(\|[^\n]*[^|\s])\n(?!\s*\|)([^\n#>-][^\n]*\|)\s*$/gm,"$1 $2");
   // 多餘空白行壓縮
   t = t.replace(/[ \t]+$/gm,"").replace(/\n{3,}/g,"\n\n").trim()+"\n";
+  t=t.replace(/\u0001SVG(\d+)\u0001/g,(m,k)=>SVGK[+k]);
   return t;
 }
 
@@ -1922,9 +1985,22 @@ $("preview").addEventListener("input",()=>{
     mdBox.classList.add("synced"); clearTimeout(mdBox._f); mdBox._f=setTimeout(()=>mdBox.classList.remove("synced"),600);
   },250);
 });
+
+/* SVG 區塊：複製／下載 */
+$("preview").addEventListener("click",async e=>{
+  const b=e.target.closest(".svgbtn"); if(!b) return; e.preventDefault();
+  const box=b.closest(".svgb"), code=SVG_BLOCKS[+box.dataset.svg], c=cleanSvg(code||""), n=[...$("preview").querySelectorAll(".svgb")].indexOf(box)+1;
+  if(!c) return toast("這段 SVG 有誤，請在 D-1 檢查程式碼");
+  const base=safeName((cur().s.n||"圖形"))+"-圖"+n;
+  if(b.dataset.act==="copy") copyText(c,"已複製 SVG 程式碼！可貼到簡報、Word（部分版本）或繪圖軟體");
+  else if(b.dataset.act==="svg") saveBlob(base+".svg",new Blob([c],{type:"image/svg+xml"}));
+  else { try{ const r=await svgToPng(code); saveBlob(base+".png",r.blob); }catch(err){ toast("轉成 PNG 失敗，請改下載 SVG"); } }
+});
 /* 複製文字／複製到 Word */
 function wordHTML(){
   const c=$("preview").cloneNode(true);
+  c.querySelectorAll(".svgb").forEach(g=>{ const k=+g.dataset.svg, png=SVG_PNG[k]; const d=document.createElement("p");
+    if(png){ const im=document.createElement("img"); im.src=png.url; im.width=Math.min(420,png.w); d.appendChild(im); } else d.textContent="［SVG 圖形］"; g.replaceWith(d); });
   c.querySelectorAll("[data-b]").forEach(e=>e.removeAttribute("data-b"));
   c.querySelectorAll(".ggb").forEach(g=>{ const cmds=[...g.querySelectorAll("pre code")].map(x=>x.textContent).join("\n"); const d=document.createElement("div");
     d.innerHTML="<p><b>📐 GeoGebra 重建指令</b></p><pre style=\"font-family:Consolas,monospace;font-size:10.5pt;background:#f4f4f4;padding:6pt\">"+esc(cmds)+"</pre>"; g.replaceWith(d); });
@@ -1936,7 +2012,7 @@ function wordHTML(){
   c.querySelectorAll("pre").forEach(x=>{ if(!x.getAttribute("style")) x.setAttribute("style","font-family:Consolas,monospace;font-size:10.5pt;background:#f4f4f4;padding:6pt;white-space:pre-wrap"); });
   return '<html><head><meta charset="utf-8"></head><body style="font-family:\'Microsoft JhengHei\',\'PingFang TC\',sans-serif;font-size:12pt;line-height:1.6">'+c.innerHTML+"</body></html>";
 }
-function plainText(){ const c=$("preview").cloneNode(true); c.querySelectorAll(".ggbh").forEach(x=>x.remove()); c.querySelectorAll(".blank").forEach(b=>b.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
+function plainText(){ const c=$("preview").cloneNode(true); c.querySelectorAll(".svgb").forEach(g=>g.replaceWith(document.createTextNode("［SVG 圖形］"))); c.querySelectorAll(".ggbh").forEach(x=>x.remove()); c.querySelectorAll(".blank").forEach(b=>b.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
   const box=document.createElement("div"); box.style.cssText="position:fixed;left:-9999px;top:0;white-space:normal"; box.appendChild(c); document.body.appendChild(box); const t=c.innerText; box.remove(); return t.replace(/\n{3,}/g,"\n\n").trim(); }
 async function copyRich(html,text,msg){
   try{ if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
