@@ -729,6 +729,9 @@ html[data-theme="dark"] .preview .svgh{color:#9fd8d0}
 .preview .svgview.bad{color:#a33;font-size:13px;text-align:left}
 .sp-txt{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:600;font-size:13.5px;color:var(--ink2);cursor:pointer}
 .sp-txt input{width:17px;height:17px;accent-color:var(--tool);cursor:pointer}
+.sp-one{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.sp-one .sp-txt{margin-top:0}
+.split.md .sp-b.dl{background:var(--tool);color:#fff}
 </style>
 </head>
 <body>
@@ -1839,7 +1842,9 @@ function renderMdSplit(){
   if(!t.trim()){ MDSEGS=[]; L.innerHTML='<div class="sp-ok">D-1 目前是空的，貼上 AI 回傳的內容後就會自動計算。</div>'; return; }
   MDSEGS=splitMd(t,lim);
   const key=lim+"|"+t; if(key!==mdKey){ mdKey=key; mdDone=new Set(); }
-  if(MDSEGS.length===1){ L.innerHTML=`<div class="sp-ok">✓ 共 ${t.length.toLocaleString()} 字元，沒有超過 ${lim.toLocaleString()} 字元，不需分段，直接按 D-1 的「📑 複製原始碼」即可。</div>`; return; }
+  if(MDSEGS.length===1){ L.innerHTML=`<div class="sp-ok">✓ 共 ${t.length.toLocaleString()} 字元，沒有超過 ${lim.toLocaleString()} 字元，不需分段；可直接按 D-1 的「📑 複製原始碼」，或在下方下載。</div>`+
+    `<div class="sp-one"><button type="button" class="sp-b dl" id="mdOneDl">💾 下載${mdTxt?"（.txt 純文字）":"（.md）"}</button>`+
+    `<label class="sp-txt"><input type="checkbox" id="mdSpTxt"${mdTxt?" checked":""}> 存成純文字（.txt，去掉 # 和 ** 等 Markdown 符號）</label></div>`; return; }
   L.innerHTML=`<div class="sp-info">共 ${t.length.toLocaleString()} 字元，已分成 <b>${MDSEGS.length} 段</b>。依序複製、貼上送出，再複製下一段。</div>`+
     `<label class="sp-txt"><input type="checkbox" id="mdSpTxt"${mdTxt?" checked":""}> 複製成純文字（去掉 # 和 ** 等 Markdown 符號）</label><div class="sp-btns">`+
     MDSEGS.map((x,i)=>`<button type="button" class="sp-b${mdDone.has(i)?" done":""}" data-i="${i}">${mdDone.has(i)?"✓ ":"📑 "}複製第 ${i+1} 段${mdTxt?"（純文字）":""}<small>${segOut(x).length.toLocaleString()} 字</small></button>`).join("")+`</div>`;
@@ -1858,7 +1863,10 @@ function mdToPlain(md){
   const t=d.innerText; box.remove(); return t.replace(/\n{3,}/g,"\n\n").trim();
 }
 $("mdSpList").addEventListener("change",e=>{ if(e.target.id!=="mdSpTxt") return; mdTxt=e.target.checked; try{ localStorage.setItem("vlm-split-txt",mdTxt?"1":""); }catch(_){ } renderMdSplit(); });
-$("mdSpList").addEventListener("click",e=>{ const b=e.target.closest(".sp-b"); if(!b) return; const i=+b.dataset.i;
+$("mdSpList").addEventListener("click",e=>{
+  if(e.target.closest("#mdOneDl")){ const t=mdBox.value; if(!t.trim()) return toast("目前沒有內容可下載");
+    download(safeName(cur().s.n||"轉譯結果")+"-轉譯結果"+(mdTxt?".txt":".md"), mdTxt?mdToPlain(t):t); return; }
+  const b=e.target.closest(".sp-b"); if(!b) return; const i=+b.dataset.i;
   copyText(segOut(MDSEGS[i]), i<MDSEGS.length-1 ? `已複製第 ${i+1}／${MDSEGS.length} 段！貼上送出後，回來複製第 ${i+2} 段` : `已複製最後一段（第 ${MDSEGS.length} 段）！`);
   mdDone.add(i); renderMdSplit(); });
 { let st={}; try{ st=JSON.parse(localStorage.getItem("vlm-split-md")||"{}"); }catch(e){}
