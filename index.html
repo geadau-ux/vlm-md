@@ -1853,7 +1853,7 @@ function renderMdSplit(){
 /* 分段下載：.md 或純文字 .txt */
 function mdToPlain(md){
   const g=GGB_BLOCKS, v=SVG_BLOCKS; GGB_BLOCKS=[]; SVG_BLOCKS=[];
-  const d=document.createElement("div"); d.innerHTML=md2html(md); GGB_BLOCKS=g; SVG_BLOCKS=v;
+  const d=document.createElement("div"); d.innerHTML=md2html(md); GGB_BLOCKS=g; SVG_BLOCKS=v; texNodes(d);
   d.querySelectorAll(".svgb").forEach(x=>x.replaceWith(Object.assign(document.createElement("p"),{textContent:"［SVG 圖形］"})));
   d.querySelectorAll(".ggbh").forEach(x=>x.replaceWith(Object.assign(document.createElement("p"),{textContent:"GeoGebra 重建指令："})));
   d.querySelectorAll(".blank").forEach(x=>x.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
@@ -2023,9 +2023,76 @@ $("preview").addEventListener("click",async e=>{
   else if(b.dataset.act==="svg") saveBlob(base+".svg",new Blob([c],{type:"image/svg+xml"}));
   else { try{ const r=await svgToPng(code); saveBlob(base+".png",r.blob); }catch(err){ toast("轉成 PNG 失敗，請改下載 SVG"); } }
 });
+
+/* ===== LaTeX → 一般人看得懂的數學符號（複製到 Word／純文字用） ===== */
+const TEX_SYM={angle:"∠",measuredangle:"∠",triangle:"△",bigtriangleup:"△",square:"□",cong:"≅",sim:"∼",simeq:"≃",approx:"≈",equiv:"≡",
+  neq:"≠",ne:"≠",leq:"≤",le:"≤",geq:"≥",ge:"≥",leqslant:"≤",geqslant:"≥",ll:"≪",gg:"≫",times:"×",div:"÷",cdot:"·",pm:"±",mp:"∓",
+  parallel:"∥",perp:"⊥",circ:"°",degree:"°",infty:"∞",therefore:"∴",because:"∵",in:"∈",notin:"∉",ni:"∋",subset:"⊂",subseteq:"⊆",
+  supset:"⊃",supseteq:"⊇",cup:"∪",cap:"∩",emptyset:"∅",varnothing:"∅",forall:"∀",exists:"∃",neg:"¬",land:"∧",lor:"∨",
+  rightarrow:"→",to:"→",leftarrow:"←",gets:"←",Rightarrow:"⇒",implies:"⇒",Leftarrow:"⇐",leftrightarrow:"↔",Leftrightarrow:"⇔",iff:"⇔",
+  mapsto:"↦",uparrow:"↑",downarrow:"↓",ldots:"…",cdots:"⋯",dots:"…",vdots:"⋮",sum:"∑",prod:"∏",int:"∫",partial:"∂",nabla:"∇",
+  prime:"′",propto:"∝",odot:"⊙",oplus:"⊕",star:"⋆",ast:"∗",bullet:"•",mid:"∣",nmid:"∤",lfloor:"⌊",rfloor:"⌋",lceil:"⌈",rceil:"⌉",
+  langle:"⟨",rangle:"⟩",backslash:"\\",percent:"%",
+  alpha:"α",beta:"β",gamma:"γ",delta:"δ",epsilon:"ε",varepsilon:"ε",zeta:"ζ",eta:"η",theta:"θ",vartheta:"ϑ",iota:"ι",kappa:"κ",
+  lambda:"λ",mu:"μ",nu:"ν",xi:"ξ",pi:"π",rho:"ρ",sigma:"σ",tau:"τ",upsilon:"υ",phi:"φ",varphi:"φ",chi:"χ",psi:"ψ",omega:"ω",
+  Gamma:"Γ",Delta:"Δ",Theta:"Θ",Lambda:"Λ",Xi:"Ξ",Pi:"Π",Sigma:"Σ",Phi:"Φ",Psi:"Ψ",Omega:"Ω",
+  quad:"  ",qquad:"    ",log:"log",ln:"ln",sin:"sin",cos:"cos",tan:"tan",cot:"cot",sec:"sec",csc:"csc",lim:"lim",max:"max",min:"min",gcd:"gcd"};
+const SUP={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","-":"⁻","−":"⁻","=":"⁼","(":"⁽",")":"⁾","n":"ⁿ","i":"ⁱ","x":"ˣ","y":"ʸ","a":"ᵃ","b":"ᵇ","c":"ᶜ","d":"ᵈ","e":"ᵉ","k":"ᵏ","m":"ᵐ","t":"ᵗ","°":"°"};
+const SUB={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","+":"₊","-":"₋","−":"₋","=":"₌","(":"₍",")":"₎","a":"ₐ","e":"ₑ","o":"ₒ","x":"ₓ","h":"ₕ","k":"ₖ","l":"ₗ","m":"ₘ","n":"ₙ","p":"ₚ","s":"ₛ","t":"ₜ","i":"ᵢ","j":"ⱼ","r":"ᵣ","u":"ᵤ","v":"ᵥ"};
+function tex2text(src){
+  let i=0; const t=String(src);
+  const grp=()=>{ // 讀一個參數：{...} 或單一字元／指令
+    while(t[i]===" ") i++;
+    if(t[i]==="{"){ let d=1,j=++i; while(i<t.length && d){ if(t[i]==="\\"){ i+=2; continue; } if(t[i]==="{") d++; else if(t[i]==="}") d--; i++; } return conv(t.slice(j,i-1)); }
+    if(t[i]==="\\"){ const m=t.slice(i).match(/^\\([a-zA-Z]+|.)/); i+=m[0].length; return conv(m[0]); }
+    return t[i++]||"";
+  };
+  const wrap=x=>/^[\w°-⿿′.]*$/.test(x)&&x.length<=1 || /^[0-9.]+$/.test(x) || /^[a-zA-Zα-ω]$/.test(x) ? x : "("+x+")";
+  const script=(x,map,mark)=>{ const all=[...x].every(c=>map[c]); return all ? [...x].map(c=>map[c]).join("") : mark+(x.length>1?"("+x+")":x); };
+  function conv(str){ const save=[t,i]; return tex2text_inner(str); }
+  return tex2text_inner(t);
+  function tex2text_inner(str){
+    let o="", k=0;
+    const g2=()=>{ while(str[k]===" ") k++;
+      if(str[k]==="{"){ let d=1,j=++k; while(k<str.length && d){ if(str[k]==="\\"){ k+=2; continue; } if(str[k]==="{") d++; else if(str[k]==="}") d--; k++; } return tex2text_inner(str.slice(j,k-1)); }
+      if(str[k]==="\\"){ const m=str.slice(k).match(/^\\([a-zA-Z]+|.)/); k+=m[0].length; return tex2text_inner(m[0]); }
+      return str[k++]||""; };
+    while(k<str.length){
+      const ch=str[k];
+      if(ch==="\\"){
+        const m=str.slice(k).match(/^\\([a-zA-Z]+|.)/); k+=m[0].length; const n=m[1];
+        if(n==="frac"||n==="dfrac"||n==="tfrac"){ const a=g2(), b=g2(); o+=wrap(a)+"/"+wrap(b); continue; }
+        if(n==="sqrt"){ let idx=""; if(str[k]==="["){ const j=str.indexOf("]",k); idx=tex2text_inner(str.slice(k+1,j)); k=j+1; } const a=g2(); o+=(idx?script(idx,SUP,"^"):"")+"√"+(a.length>1?"("+a+")":a); continue; }
+        if(n==="overline"||n==="bar"){ const a=g2(); o+=[...a].map(c=>c+"̅").join(""); continue; }
+        if(n==="overrightarrow"||n==="vec"){ const a=g2(); o+=a+"⃗"; continue; }
+        if(n==="overset"||n==="stackrel"){ const top=g2(), base=g2(); o+=base+"("+top+")"; continue; }
+        if(n==="widehat"||n==="hat"){ const a=g2(); o+=a+"̂"; continue; }
+        if(n==="overarc"||n==="arc"||n==="wideparen"){ const a=g2(); o+="⌒"+a; continue; }
+        if(n==="text"||n==="mathrm"||n==="mathbf"||n==="mathit"||n==="textbf"||n==="operatorname"||n==="mbox"||n==="boldsymbol"||n==="displaystyle"&&false){ o+=g2(); continue; }
+        if(n==="left"||n==="right"||n==="big"||n==="Big"||n==="bigg"||n==="Bigg"||n==="displaystyle"||n==="limits"||n==="nolimits") continue;
+        if(n===","||n===";"||n===":"||n==="!"||n===" "){ o+=n==="!"?"":" "; continue; }
+        if(n==="{"||n==="}"||n==="%"||n==="$"||n==="#"||n==="&"||n==="_"){ o+=n; continue; }
+        if(n==="\\"){ o+="\n"; continue; }
+        if(n==="not"){ const a=g2(); o+= a==="="?"≠": a==="∈"?"∉": a+"̸"; continue; }
+        o+= TEX_SYM[n]!=null ? TEX_SYM[n] : n;
+        if(/^[a-zA-Z]+$/.test(n) && /^(log|ln|sin|cos|tan|cot|sec|csc|lim|max|min|gcd)$/.test(n) && str[k] && /[\w(]/.test(str[k])===false && str[k]!==" ") {}
+        continue;
+      }
+      if(ch==="^"){ k++; let a=g2(); if(a==="°"||a==="∘"){ o+="°"; continue; } if(a==="′"){ o+="′"; continue; } o+=script(a,SUP,"^"); continue; }
+      if(ch==="_"){ k++; const a=g2(); o+=script(a,SUB,"_"); continue; }
+      if(ch==="{"||ch==="}"){ k++; continue; }
+      if(ch==="~"){ o+=" "; k++; continue; }
+      if(ch==="-"){ o+="−"; k++; continue; }
+      o+=ch; k++;
+    }
+    return o.replace(/ {2,}(?=\S)/g,m=>m.length>=4?m:" ").replace(/\s+([，。、；：）])/g,"$1").replace(/([∠△□⌒√]) +/g,"$1").replace(/\( +/g,"(").replace(/ +\)/g,")");
+  }
+}
+function texNodes(root){ root.querySelectorAll("code.m1,code.m2").forEach(x=>{ const sp=document.createElement("span"); sp.textContent=tex2text(x.textContent); if(x.classList.contains("m2")) sp.setAttribute("data-disp","1"); x.replaceWith(sp); }); }
 /* 複製文字／複製到 Word */
 function wordHTML(){
   const c=$("preview").cloneNode(true);
+  texNodes(c); c.querySelectorAll("span[data-disp]").forEach(x=>{ x.removeAttribute("data-disp"); x.setAttribute("style","font-family:'Cambria Math','Times New Roman',serif"); });
   c.querySelectorAll(".svgb").forEach(g=>{ const k=+g.dataset.svg, png=SVG_PNG[k]; const d=document.createElement("p");
     if(png){ const im=document.createElement("img"); im.src=png.url; im.width=Math.min(420,png.w); d.appendChild(im); } else d.textContent="［SVG 圖形］"; g.replaceWith(d); });
   c.querySelectorAll("[data-b]").forEach(e=>e.removeAttribute("data-b"));
@@ -2039,7 +2106,7 @@ function wordHTML(){
   c.querySelectorAll("pre").forEach(x=>{ if(!x.getAttribute("style")) x.setAttribute("style","font-family:Consolas,monospace;font-size:10.5pt;background:#f4f4f4;padding:6pt;white-space:pre-wrap"); });
   return '<html><head><meta charset="utf-8"></head><body style="font-family:\'Microsoft JhengHei\',\'PingFang TC\',sans-serif;font-size:12pt;line-height:1.6">'+c.innerHTML+"</body></html>";
 }
-function plainText(){ const c=$("preview").cloneNode(true); c.querySelectorAll(".svgb").forEach(g=>g.replaceWith(document.createTextNode("［SVG 圖形］"))); c.querySelectorAll(".ggbh").forEach(x=>x.remove()); c.querySelectorAll(".blank").forEach(b=>b.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
+function plainText(){ const c=$("preview").cloneNode(true); texNodes(c); c.querySelectorAll(".svgb").forEach(g=>g.replaceWith(document.createTextNode("［SVG 圖形］"))); c.querySelectorAll(".ggbh").forEach(x=>x.remove()); c.querySelectorAll(".blank").forEach(b=>b.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
   const box=document.createElement("div"); box.style.cssText="position:fixed;left:-9999px;top:0;white-space:normal"; box.appendChild(c); document.body.appendChild(box); const t=c.innerText; box.remove(); return t.replace(/\n{3,}/g,"\n\n").trim(); }
 async function copyRich(html,text,msg){
   try{ if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
