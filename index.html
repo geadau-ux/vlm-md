@@ -732,6 +732,8 @@ html[data-theme="dark"] .preview .svgh{color:#9fd8d0}
 .sp-one{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
 .sp-one .sp-txt{margin-top:0}
 .split.md .sp-b.dl{background:var(--tool);color:#fff}
+.preview .mblock{margin:10px 0;padding:8px 12px;text-align:center;background:var(--soft);border-radius:8px;overflow:auto}
+.preview .mblock code{white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -889,15 +891,21 @@ html[data-theme="dark"] .preview .svgh{color:#9fd8d0}
 <div class="hint" id="help" role="dialog" aria-label="使用提示">
   <div class="hhead"><b>💡 使用提示</b><button class="mclose" id="helpClose" aria-label="關閉">✕</button></div>
   <ul class="hl">
-    <li><span class="hk st">步驟一</span><span class="ht"><b>選擇轉譯領域</b>：在左側點選要轉譯的資料類型。</span></li>
+    <li><span class="hk st">步驟一</span><span class="ht"><b>選擇轉譯領域</b>：在左側點選資料類型，共 7 個領域（含 🎭 情緒分析）。</span></li>
     <li><span class="hk st">步驟二</span><span class="ht"><b>選擇細項科目</b>：滑鼠移進科目泡泡，可輸入<b>外加注重事項</b>（用「、」分隔可加多項），再按<b>確認加入</b>。</span></li>
-    <li><span class="hk">區塊 A</span><span class="ht"><b>科目資訊與轉譯需求</b>：檢視本科注重重點；右側可加選額外需求（可不勾）。想先看成品，點<b>🛠️ 先看本科轉譯完成的範例</b>。</span></li>
+    <li><span class="hk">區塊 A</span><span class="ht"><b>科目資訊與轉譯需求</b>：右側可點選額外需求（可不勾）——<b>通用</b>如白話說明、重點摘要、心智圖、答案解析；<b>本科建議</b>如數學的 GeoGebra、SVG 圖檔。想先看成品，點<b>🛠️ 先看本科轉譯完成的範例</b>。</span></li>
     <li><span class="hk st">步驟三</span><span class="ht"><b>開啟 AI 對話</b>：點 Gemini／ChatGPT／Claude，自動複製 Prompt 並開新分頁。</span></li>
     <li><span class="hk st">步驟四</span><span class="ht"><b>執行 VLM 轉譯</b>：在新分頁按 ⌘V／Ctrl+V 貼上 → 上傳檔案 → 送出 → 複製結果。</span></li>
-    <li><span class="hk">區塊 C</span><span class="ht"><b>完整 Prompt 預覽</b>（選用）：檢查要送出的內容，也能複製或下載。</span></li>
-    <li><span class="hk hd">區塊 D</span><span class="ht"><b>Markdown 修復與預覽工作台</b>（選用）：先按<b>🧹 清空範例</b>，再貼上 AI 回傳的內容；可<b>✨ 一鍵修復</b>或手動微調。<span class="hsub">📐 <b>數學圖形</b>：在 D-2 預覽點<b>「複製並開啟 GeoGebra」</b>，到 GeoGebra 左側的<b>輸入列</b>按 ⌘V／Ctrl+V 貼上，就會畫出圖形。<span class="hlinks">📖 GeoGebra 官方說明（英文）：<a href="https://geogebra.github.io/docs/manual/en/Input_Bar" target="_blank" rel="noopener">輸入列怎麼用 ↗</a><a href="https://geogebra.github.io/docs/manual/en/Commands" target="_blank" rel="noopener">所有指令一覽 ↗</a></span></span></span></li>
+    <li><span class="hk">區塊 C</span><span class="ht"><b>完整 Prompt 預覽</b>（選用）：檢查要送出的內容，也能複製或下載。<span class="hsub">✂️ <b>分段傳送</b>：AI 有字數上限時勾選，Prompt 會自動切段，依序按「複製第 N 段」貼上。</span></span></li>
+    <li><span class="hk hd">區塊 D</span><span class="ht"><b>Markdown 修復與預覽工作台</b>（選用）：先按<b>🧹 清空範例</b>，再貼上 AI 回傳的內容；可<b>✨ 一鍵修復</b>。
+      <span class="hsub">✏️ <b>左右都能改</b>：D-1 原始碼、D-2 預覽任一邊修改，另一邊即時更新；預覽中選字按 ⌘B／Ctrl+B 變粗體。</span>
+      <span class="hsub">📝 <b>複製到 Word</b>：保留標題、表格與圖，數學式自動轉成 ∠、△、°、² 等符號；<b>📄 複製文字</b>只取純文字。</span>
+      <span class="hsub">✂️ <b>分段傳送</b>：結果太長時自動切段；可勾選<b>複製成純文字</b>，或下載 .md／.txt。</span>
+      <span class="hsub">🖼️ <b>SVG 圖形</b>：可複製 SVG，或下載 SVG／PNG 圖檔放進講義、簡報。</span>
+      <span class="hsub">📐 <b>數學圖形</b>：在 D-2 預覽點<b>「複製並開啟 GeoGebra」</b>，到 GeoGebra 左側的<b>輸入列</b>按 ⌘V／Ctrl+V 貼上，就會畫出圖形。<span class="hlinks">📖 GeoGebra 官方說明（英文）：<a href="https://geogebra.github.io/docs/manual/en/Input_Bar" target="_blank" rel="noopener">輸入列怎麼用 ↗</a><a href="https://geogebra.github.io/docs/manual/en/Commands" target="_blank" rel="noopener">所有指令一覽 ↗</a></span></span></span></li>
+    <li><span class="hk hd">頁尾</span><span class="ht"><b>🧪 HTML 魔法試板</b>（選用）：開啟或貼上 HTML 即時預覽；可在預覽中直接編輯、用螢光筆標示（左側程式碼同步標色），再下載 HTML、PNG 或 PDF。</span></li>
   </ul>
-  <div class="hnote">※ 滑鼠停在按鈕上，都會出現功能說明。</div>
+  <div class="hnote">※ 滑鼠停在按鈕上，都會出現功能說明；勾選與分段設定會記在這台電腦的瀏覽器。</div>
 </div>
 <div class="homefab" id="homeFab"></div>
 <div class="zoomwrap" id="zoomWrap" role="dialog" aria-modal="true"><div class="zoombox"><button class="zoomclose" id="zoomClose" aria-label="關閉">✕</button><div id="zoomBody"></div></div></div>
@@ -1426,12 +1434,17 @@ function inline(t){
   t = esc(t);
   const codes = [];
   t = t.replace(/`([^`]+)`/g,(m,c)=>{codes.push(c);return "\u0000"+(codes.length-1)+"\u0000";});
+  const maths = [], keepM=(c,cls,d)=>{ maths.push([c,cls,d]); return "\u0002"+(maths.length-1)+"\u0002"; };
+  t = t.replace(/\$\$([^$]+)\$\$/g,(m,c)=>keepM(c,"m2","$$"))
+       .replace(/\\\[([\s\S]+?)\\\]/g,(m,c)=>keepM(c,"m2","\\["))
+       .replace(/\\\(([\s\S]+?)\\\)/g,(m,c)=>keepM(c,"m1","\\("))
+       .replace(/\$([^$\n]+)\$/g,(m,c)=>keepM(c,"m1","$"));
   t = t.replace(/＿{2,}/g,'<span class="blank"></span>');
   t = t.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
   t = t.replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>");
   t = t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
-  t = t.replace(/\$\$([^$]+)\$\$/g,'<code class="m2">$1</code>').replace(/\$([^$\n]+)\$/g,'<code class="m1">$1</code>');
-  t = t.replace(/\u0000(\d+)\u0000/g,(m,i)=>"<code>"+codes[i]+"</code>");
+  t = t.replace(/\u0002(\d+)\u0002/g,(m,i)=>{ const [c,cls,d]=maths[i]; return `<code class="${cls}"${d!=="$"&&d!=="$$"?` data-d="${d==="\\("?"p":"b"}"`:""}>${c}</code>`; });
+  t = t.replace(/\u0000(\d+)\u0000/g,(m,i)=>/\\[a-zA-Z]{2,}|[\^_]\{/.test(codes[i])?'<code class="m3">'+codes[i]+"</code>":"<code>"+codes[i]+"</code>");
   return t;
 }
 function md2html(src,map){
@@ -1452,6 +1465,7 @@ function md2html(src,map){
     const line = L[i];
     let fm=line.match(/^\s*(```|~~~)\s*([\w-]*)/);
     if(fm){ const mk=fm[1], lang=(fm[2]||"").toLowerCase(); let buf=[]; i++; while(i<L.length && !new RegExp("^\\s*"+mk).test(L[i])) buf.push(L[i++]); i++;
+      if(lang==="math"||lang==="latex"||lang==="tex"||lang==="katex"){ html+=`<div class="mblock" contenteditable="false"><code class="m2">${esc(buf.join("\n").trim())}</code></div>`; continue; }
       if(lang==="svg"){ const code=buf.join("\n").trim(); SVG_BLOCKS.push(code); const k=SVG_BLOCKS.length-1, url=svgURL(code);
         html+=`<div class="svgb" contenteditable="false" data-svg="${k}"><div class="svgh"><span>🖼️ SVG 圖形</span><span class="svgacts"><button type="button" class="svgbtn" data-act="copy">📑 複製 SVG</button><button type="button" class="svgbtn" data-act="svg">💾 下載 SVG</button><button type="button" class="svgbtn" data-act="png">🖼️ 下載 PNG</button></span></div>`+
           (url?`<div class="svgview"><img alt="SVG 圖形" src="${url}"></div>`:`<div class="svgview bad">⚠️ 這段 SVG 有誤，無法顯示；可在 D-1 檢查程式碼。</div>`)+`</div>`;
@@ -1461,27 +1475,38 @@ function md2html(src,map){
       else html+="<pre><code>"+esc(buf.join("\n"))+"</code></pre>";
       continue; }
     if(/^\s*$/.test(line)){ i++; continue; }
+    { const dm=line.match(/^\s*(\$\$|\\\[)(.*)$/);
+      if(dm){ const close=dm[1]==="$$"?"$$":"\\]"; let body=dm[2], j=i, ok=false;
+        if(body.trim().endsWith(close) && body.trim().length>close.length){ body=body.trim().slice(0,-close.length); ok=true; j=i+1; }
+        else { const acc=[body]; for(let q=i+1;q<L.length && q<i+40;q++){ const ln=L[q]; if(ln.trim().endsWith(close)){ acc.push(ln.trim().slice(0,-close.length)); ok=true; j=q+1; break; } if(!ln.trim()) break; acc.push(ln); } body=acc.join("\n"); }
+        if(ok){ html+=`<div class="mblock" contenteditable="false"><code class="m2">${esc(body.trim())}</code></div>`; i=j; continue; } } }
     let m;
     if(m=line.match(/^(#{1,6})\s+(.*)/)){ const n=Math.min(m[1].length,4); html+=`<h${n}>${inline(m[2])}</h${n}>`; i++; continue; }
     if(/^\s*(-{3,}|\*{3,})\s*$/.test(line)){ html+="<hr>"; i++; continue; }
     if(isTable(i)){
-      const row = r => r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      const row = r => { // 不在 $…$、`…`、\| 裡切欄
+        const x=r.trim().replace(/^\|/,"").replace(/\|$/,""), out=[]; let cur="", m=false, c=false;
+        for(let q=0;q<x.length;q++){ const ch=x[q];
+          if(ch==="\\" && x[q+1]==="|"){ cur+=m?"\\|":"|"; q++; continue; }
+          if(ch==="`" && !m) c=!c; else if(ch==="$" && !c) m=!m;
+          if(ch==="|" && !m && !c){ out.push(cur.trim()); cur=""; continue; } cur+=ch; }
+        out.push(cur.trim()); return out; };
       const head = row(L[i]); i+=2; let body="";
       while(i<L.length && /^\s*\|/.test(L[i])){ body+="<tr>"+row(L[i]).map(c=>"<td>"+inline(c)+"</td>").join("")+"</tr>"; i++; }
       html+="<table><thead><tr>"+head.map(c=>"<th>"+inline(c)+"</th>").join("")+"</tr></thead><tbody>"+body+"</tbody></table>"; continue;
     }
     if(/^>/.test(line)){ let buf=[]; while(i<L.length && /^>/.test(L[i])) buf.push(L[i++].replace(/^>\s?/,"")); html+="<blockquote>"+md2html(buf.join("\n"))+"</blockquote>"; continue; }
     if(/^\s*([-*+]|\d+[.)])\s+/.test(line)){
-      const ordered = /^\s*\d+[.)]/.test(line); let items="";
+      const ordered = /^\s*\d+[.)]/.test(line), st0 = ordered ? parseInt(line.trim(),10) : 1; let items="";
       while(i<L.length && /^\s*([-*+]|\d+[.)])\s+/.test(L[i])){
         let t = L[i].replace(/^\s*([-*+]|\d+[.)])\s+/,""); const ind = L[i].match(/^\s*/)[0].length;
         let cls=""; if(/^\[[ xX]\]\s/.test(t)){ t=(/^\[[xX]\]/.test(t)?"☑ ":"☐ ")+t.slice(4); cls=' class="task"'; }
         items+=`<li${cls} style="margin-left:${ind*8}px">${inline(t)}</li>`; i++;
       }
-      html+= ordered?"<ol>"+items+"</ol>":"<ul>"+items+"</ul>"; continue;
+      html+= ordered?(st0>1?`<ol start="${st0}">`:"<ol>")+items+"</ol>":"<ul>"+items+"</ul>"; continue;
     }
     let buf=[line]; i++;
-    while(i<L.length && L[i].trim() && !/^(#|>|```|~~~|\s*\||\s*([-*+]|\d+[.)])\s)/.test(L[i])) buf.push(L[i++]);
+    while(i<L.length && L[i].trim() && !/^(#|>|```|~~~|\s*\||\s*([-*+]|\d+[.)])\s|\s*\$\$|\s*\\\[)/.test(L[i])) buf.push(L[i++]);
     html+="<p>"+buf.map(inline).join("<br>")+"</p>";
   }
   if(map){ flush(); return out; }
@@ -1858,7 +1883,7 @@ function mdToPlain(md){
   d.querySelectorAll(".ggbh").forEach(x=>x.replaceWith(Object.assign(document.createElement("p"),{textContent:"GeoGebra 重建指令："})));
   d.querySelectorAll(".blank").forEach(x=>x.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
   d.querySelectorAll("tr").forEach(tr=>{ tr.replaceWith(Object.assign(document.createElement("p"),{textContent:[...tr.children].map(c=>c.textContent.trim()).join("｜")})); });
-  d.querySelectorAll("li").forEach(li=>li.insertBefore(document.createTextNode("・"),li.firstChild));
+  markLists(d);
   const box=document.createElement("div"); box.style.cssText="position:fixed;left:-9999px;top:0;width:800px;white-space:normal"; box.appendChild(d); document.body.appendChild(box);
   const t=d.innerText; box.remove(); return t.replace(/\n{3,}/g,"\n\n").trim();
 }
@@ -1956,7 +1981,8 @@ function inl(node){
     if(t==="br") o+="\n";
     else if(t==="strong"||t==="b") o+=c.trim()?"**"+c+"**":c;
     else if(t==="em"||t==="i") o+=c.trim()?"*"+c+"*":c;
-    else if(t==="code") o+= n.classList.contains("m2")?"$$"+n.textContent+"$$" : n.classList.contains("m1")?"$"+n.textContent+"$" : "`"+n.textContent+"`";
+    else if(t==="code"){ const d=n.dataset.d, x=n.textContent;
+      o+= n.classList.contains("m2") ? (d==="b"?"\\["+x+"\\]":"$$"+x+"$$") : n.classList.contains("m1") ? (d==="p"?"\\("+x+"\\)":"$"+x+"$") : "`"+x+"`"; }
     else if(t==="a") o+="["+c+"]("+n.getAttribute("href")+")";
     else if(t==="span"&&n.classList.contains("blank")) o+="＿＿＿＿＿＿";
     else if(t==="div"||t==="p") o+=(o&&!o.endsWith("\n")?"\n":"")+c;
@@ -1970,7 +1996,7 @@ function blk2md(el,orig){
   if(t==="hr") return "---";
   if(t==="pre") return "```\n"+el.textContent.replace(/\n$/,"")+"\n```";
   if(t==="blockquote") return [...el.children].map(blk2md).join("\n\n").split("\n").map(x=>"> "+x).join("\n") || "> "+inl(el);
-  if(t==="ul"||t==="ol"){ let k=0; return [...el.children].filter(li=>li.tagName==="LI").map(li=>{ k++;
+  if(t==="ul"||t==="ol"){ let k=(parseInt(el.getAttribute("start"),10)||1)-1; return [...el.children].filter(li=>li.tagName==="LI").map(li=>{ k++;
       const ind=" ".repeat(Math.round((parseFloat(li.style.marginLeft)||0)/8));
       let tx=inl(li).replace(/\n+/g," ").trim(); if(li.classList.contains("task")) tx=tx.replace(/^☑\s?/,"[x] ").replace(/^☐\s?/,"[ ] ");
       return ind+(t==="ol"?k+". ":"- ")+tx; }).join("\n"); }
@@ -2061,7 +2087,20 @@ function tex2text(src){
       const ch=str[k];
       if(ch==="\\"){
         const m=str.slice(k).match(/^\\([a-zA-Z]+|.)/); k+=m[0].length; const n=m[1];
-        if(n==="frac"||n==="dfrac"||n==="tfrac"){ const a=g2(), b=g2(); o+=wrap(a)+"/"+wrap(b); continue; }
+        if(n==="begin"||n==="end"){ const env=g2(); if(n==="begin" && /^(array|tabular)/.test(env) && str[k]==="{") g2(); if(n==="begin" && env==="cases") o+="{ "; continue; }
+        if(n==="binom"||n==="dbinom"||n==="tbinom"){ const a=g2(), b=g2(); o+="C("+a+", "+b+")"; continue; }
+        if(n==="mathbb"){ const a=g2(); o+=({R:"ℝ",N:"ℕ",Z:"ℤ",Q:"ℚ",C:"ℂ"})[a]||a; continue; }
+        if(n==="boxed"||n==="underline"||n==="mathcal"||n==="mathsf"||n==="mathtt"||n==="textit"||n==="emph"||n==="textrm"||n==="hbox"){ o+=g2(); continue; }
+        if(n==="color"){ g2(); continue; }
+        if(n==="textcolor"||n==="colorbox"){ g2(); o+=g2(); continue; }
+        if(n==="lvert"||n==="rvert"||n==="vert"){ o+="|"; continue; }
+        if(n==="lVert"||n==="rVert"||n==="Vert"){ o+="‖"; continue; }
+        if(n==="|"){ o+="‖"; continue; }
+        if(n==="hline"||n==="nonumber"||n==="notag") continue;
+        if(n==="label"||n==="tag"){ g2(); continue; }
+        if(n==="cfrac"){ const a=g2(), b=g2(); o+=wrap(a)+"/"+wrap(b); continue; }
+        if(n==="frac"||n==="dfrac"||n==="tfrac"){ const a=g2(), b=g2(), f=wrap(a)+"/"+wrap(b); let q=k; while(str[q]===" ") q++;
+          o+= (str[q] && /[A-Za-z0-9\\(]/.test(str[q]) && !/^\\(cdot|times|div|pm|quad|qquad|,|;|right|end)/.test(str.slice(q))) || /[A-Za-z0-9)]$/.test(o) && !/[\s=+−\-]$/.test(o) ? "("+f+")" : f; continue; }
         if(n==="sqrt"){ let idx=""; if(str[k]==="["){ const j=str.indexOf("]",k); idx=tex2text_inner(str.slice(k+1,j)); k=j+1; } const a=g2(); o+=(idx?script(idx,SUP,"^"):"")+"√"+(a.length>1?"("+a+")":a); continue; }
         if(n==="overline"||n==="bar"){ const a=g2(); o+=[...a].map(c=>c+"̅").join(""); continue; }
         if(n==="overrightarrow"||n==="vec"){ const a=g2(); o+=a+"⃗"; continue; }
@@ -2072,9 +2111,11 @@ function tex2text(src){
         if(n==="left"||n==="right"||n==="big"||n==="Big"||n==="bigg"||n==="Bigg"||n==="displaystyle"||n==="limits"||n==="nolimits") continue;
         if(n===","||n===";"||n===":"||n==="!"||n===" "){ o+=n==="!"?"":" "; continue; }
         if(n==="{"||n==="}"||n==="%"||n==="$"||n==="#"||n==="&"||n==="_"){ o+=n; continue; }
-        if(n==="\\"){ o+="\n"; continue; }
+        if(n==="\\"){ o+="\n"; if(str[k]==="["){ const j=str.indexOf("]",k); if(j>0) k=j+1; } continue; }
         if(n==="not"){ const a=g2(); o+= a==="="?"≠": a==="∈"?"∉": a+"̸"; continue; }
+        if(/^(log|ln|sin|cos|tan|cot|sec|csc|lim|max|min|gcd)$/.test(n) && /[A-Za-z0-9)]$/.test(o)) o+=" ";
         o+= TEX_SYM[n]!=null ? TEX_SYM[n] : n;
+        if(/^(log|ln|sin|cos|tan|cot|sec|csc|lim|max|min|gcd)$/.test(n) && str[k] && /[A-Za-z0-9\\]/.test(str[k])) o+=" ";
         if(/^[a-zA-Z]+$/.test(n) && /^(log|ln|sin|cos|tan|cot|sec|csc|lim|max|min|gcd)$/.test(n) && str[k] && /[\w(]/.test(str[k])===false && str[k]!==" ") {}
         continue;
       }
@@ -2082,17 +2123,21 @@ function tex2text(src){
       if(ch==="_"){ k++; const a=g2(); o+=script(a,SUB,"_"); continue; }
       if(ch==="{"||ch==="}"){ k++; continue; }
       if(ch==="~"){ o+=" "; k++; continue; }
+      if(ch==="&"){ o+=" "; k++; continue; }
       if(ch==="-"){ o+="−"; k++; continue; }
       o+=ch; k++;
     }
     return o.replace(/ {2,}(?=\S)/g,m=>m.length>=4?m:" ").replace(/\s+([，。、；：）])/g,"$1").replace(/([∠△□⌒√]) +/g,"$1").replace(/\( +/g,"(").replace(/ +\)/g,")");
   }
 }
-function texNodes(root){ root.querySelectorAll("code.m1,code.m2").forEach(x=>{ const sp=document.createElement("span"); sp.textContent=tex2text(x.textContent); if(x.classList.contains("m2")) sp.setAttribute("data-disp","1"); x.replaceWith(sp); }); }
+function markLists(root){ root.querySelectorAll("ul,ol").forEach(l=>{ let k=(parseInt(l.getAttribute("start"),10)||1); [...l.children].forEach(li=>{ if(li.tagName!=="LI") return; li.insertBefore(document.createTextNode(l.tagName==="OL"?(k++)+". ":"・"),li.firstChild); }); }); }
+function texNodes(root){ root.querySelectorAll("code.m1,code.m2,code.m3").forEach(x=>{ const sp=document.createElement("span"); const tx=tex2text(x.textContent).replace(/^\n+|\n+$/g,"").replace(/ *\n */g,"\n");
+  tx.split("\n").forEach((ln,ix)=>{ if(ix) sp.appendChild(document.createElement("br")); sp.appendChild(document.createTextNode(ln)); }); if(x.classList.contains("m2")) sp.setAttribute("data-disp","1"); x.replaceWith(sp); }); }
 /* 複製文字／複製到 Word */
 function wordHTML(){
   const c=$("preview").cloneNode(true);
   texNodes(c); c.querySelectorAll("span[data-disp]").forEach(x=>{ x.removeAttribute("data-disp"); x.setAttribute("style","font-family:'Cambria Math','Times New Roman',serif"); });
+  c.querySelectorAll(".mblock").forEach(x=>{ const p=document.createElement("p"); p.setAttribute("style","text-align:center;margin:6pt 0"); while(x.firstChild) p.appendChild(x.firstChild); x.replaceWith(p); });
   c.querySelectorAll(".svgb").forEach(g=>{ const k=+g.dataset.svg, png=SVG_PNG[k]; const d=document.createElement("p");
     if(png){ const im=document.createElement("img"); im.src=png.url; im.width=Math.min(420,png.w); d.appendChild(im); } else d.textContent="［SVG 圖形］"; g.replaceWith(d); });
   c.querySelectorAll("[data-b]").forEach(e=>e.removeAttribute("data-b"));
@@ -2106,7 +2151,7 @@ function wordHTML(){
   c.querySelectorAll("pre").forEach(x=>{ if(!x.getAttribute("style")) x.setAttribute("style","font-family:Consolas,monospace;font-size:10.5pt;background:#f4f4f4;padding:6pt;white-space:pre-wrap"); });
   return '<html><head><meta charset="utf-8"></head><body style="font-family:\'Microsoft JhengHei\',\'PingFang TC\',sans-serif;font-size:12pt;line-height:1.6">'+c.innerHTML+"</body></html>";
 }
-function plainText(){ const c=$("preview").cloneNode(true); texNodes(c); c.querySelectorAll(".svgb").forEach(g=>g.replaceWith(document.createTextNode("［SVG 圖形］"))); c.querySelectorAll(".ggbh").forEach(x=>x.remove()); c.querySelectorAll(".blank").forEach(b=>b.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
+function plainText(){ const c=$("preview").cloneNode(true); texNodes(c); markLists(c); c.querySelectorAll(".svgb").forEach(g=>g.replaceWith(document.createTextNode("［SVG 圖形］"))); c.querySelectorAll(".ggbh").forEach(x=>x.remove()); c.querySelectorAll(".blank").forEach(b=>b.replaceWith(document.createTextNode("＿＿＿＿＿＿")));
   const box=document.createElement("div"); box.style.cssText="position:fixed;left:-9999px;top:0;white-space:normal"; box.appendChild(c); document.body.appendChild(box); const t=c.innerText; box.remove(); return t.replace(/\n{3,}/g,"\n\n").trim(); }
 async function copyRich(html,text,msg){
   try{ if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
