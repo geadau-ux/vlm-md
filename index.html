@@ -1067,7 +1067,7 @@ const EXTRAS = [
  {id:"script",tip:"在最後附上完整口白逐字稿，依時間分段，只改錯字不改寫。",label:"文末附完整逐字稿",text:"- **文末附完整逐字稿**：於全文最後另立 `## 附錄：口白逐字稿`，依時間戳記分段，只修正錯別字，不改寫內容。"},
  /* ---- 科目建議 ---- */
  {id:"svg",tip:"數學圖形會多附一段 SVG 圖檔程式碼；在工作台會直接顯示成圖，可複製 SVG，或下載 SVG／PNG 圖檔放進講義、簡報。",label:"圖形附 SVG 圖檔",text:"- **圖形附 SVG 圖檔**：每個幾何圖形、函數圖或統計圖之後，附上一段可直接顯示的 SVG 程式碼，放在以 `~~~svg` 開頭、`~~~` 結尾的區塊中（用 ~~~ 以免與外層程式碼區塊衝突）。規格：完整的 `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"...\">`、白色背景、黑色線條，標示點名、長度、角度與直角記號，文字使用 sans-serif；不使用外部圖片、字型與 script；比例依題目條件繪製。"},
- {id:"ggb",tip:"數學圖形會多附一段 GeoGebra 指令；之後在工作台按「複製並開啟 GeoGebra」，貼上就能畫出同一張圖。",label:"圖形附 GeoGebra 重建指令",text:"- **圖形附 GeoGebra 重建指令**：每個函數或幾何圖形後，附上可在 GeoGebra 重建該圖的指令。請放在以 `~~~geogebra` 開頭、`~~~` 結尾的區塊中（用 ~~~ 以免與外層程式碼區塊衝突），每行一個指令，使用 GeoGebra 英文指令語法，例如 `A=(0,0)`、`f(x)=x^2-2x`、`Polygon(A,B,C)`，不要加註解或編號。"},
+ {id:"ggb",tip:"數學圖形會多附一段 GeoGebra 指令；之後在工作台按「複製並開啟 GeoGebra」，貼上就能畫出同一張圖。",label:"圖形附 GeoGebra 重建指令",text:"- **圖形附 GeoGebra 重建指令**：每個函數或幾何圖形後，附上可在 GeoGebra 重建該圖的指令。請放在以 `~~~geogebra` 開頭、`~~~` 結尾的區塊中（用 ~~~ 以免與外層程式碼區塊衝突），每行一個指令，使用 GeoGebra 英文指令語法，例如 `A=(0,0)`、`f(x)=x^2-2x`、`Polygon(A,B,C)`、`Text(\"12\",(17,6))`；文字一律用半形雙引號，每行只放一個完整指令，不要加註解、編號、分號或說明文字；座標比例須符合題目條件。"},
  {id:"unit",tip:"數值保留原本的單位與有效位數，並在文末列出單位換算。",label:"單位與有效數字檢核",text:"- **單位與有效數字檢核**：所有數值保留原始有效位數與單位，並於文末列出文中出現的單位換算關係。"},
  {id:"era",tip:"年代同時標示西元與民國（或朝代年號），方便跨科對照。",label:"年代西元／民國對照",text:"- **年代西元／民國對照**：所有年代同時標示西元與民國（或朝代年號），方便跨科對照。"},
  {id:"zhuyin",tip:"生難字、破音字在後面加上注音，如「字（ㄗˋ）」。",label:"生難字詞加注音",text:"- **生難字詞加注音**：生難字、破音字請以「字（注音）」格式標注。"},
@@ -1636,10 +1636,16 @@ async function saveBlob(name,blob){
   const r=await window.vlmSave(name,blob); if(r==="saved"){ toast("已下載 "+name); return; } if(r==="declined"){ toast("已取消下載"); return; }
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); toast("已下載 "+name);
 }
+function ggbClean(cmds){
+  // 統一引號、去掉註解與編號，只留下可執行的指令
+  return cmds.map(c=>String(c).replace(/[“”„″]/g,'"').replace(/[‘’]/g,"'").replace(/\s*(\/\/|#).*$/,"").replace(/^\s*\d+[.)、]\s+/,"").replace(/[;；]\s*$/,"").trim()).filter(Boolean);
+}
 function ggbPayload(cmds){
-  // 多行指令包成 Execute，貼上一次即可全部建立；含雙引號時改為逐行
-  if(cmds.length>1 && !cmds.some(c=>c.includes('"'))) return 'Execute({'+cmds.map(c=>'"'+c+'"').join(",")+'})';
-  return cmds.join("\n");
+  cmds=ggbClean(cmds);
+  if(cmds.length<=1) return cmds.join("");
+  // 多行指令包成一個 Execute，貼上一次就全部建立；指令內的雙引號改用 UnicodeToLetter(34)
+  const q=c=>'"'+c.split('"').join('"+UnicodeToLetter(34)+"')+'"';
+  return 'Execute({'+cmds.map(q).join(",")+'})';
 }
 function copyGgb(cmds,a){
   const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
