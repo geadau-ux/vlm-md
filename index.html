@@ -697,7 +697,6 @@ html[data-theme="dark"] .tipx::after{background:color-mix(in srgb,var(--tc) 22%,
 .split.md .sp-b{border-color:var(--tool);color:var(--tool-ink);box-shadow:0 2px 0 color-mix(in srgb,var(--tool) 35%,transparent)}
 .split.md .sp-b:hover{background:var(--tool);color:#fff}
 .split.md .sp-b.done{border-color:var(--line);color:var(--muted);box-shadow:none}
-.split.inc{margin:14px 22px 0}
 .panehead{gap:8px;flex-wrap:wrap}
 .ph-acts{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 .pbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;font:700 13px var(--sans);border-radius:9px;border:1.5px solid color-mix(in srgb,var(--tool) 55%,transparent);background:var(--tool-soft);color:var(--tool-ink);cursor:pointer;transition:.15s}
@@ -849,12 +848,6 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
           <span class="badge cnt"><span id="chars">0</span> 字元</span>
           <span class="wb-act"><button class="btn" id="dlPrompt">💾 下載（.md）</button><button class="btn" id="copyPrompt">📑 複製 Prompt</button></span>
         </div>
-      <div class="split inc" id="splitBox">
-        <label class="sp-head"><input type="checkbox" id="spOn"><span class="sp-t">✂️ 分段傳送（給有字數上限的 AI）</span>
-          <span class="sp-lim">每段上限 <select id="spLim"><option value="1000">1000 字元</option><option value="2000" selected>2000 字元</option><option value="3000">3000 字元</option><option value="4000">4000 字元</option></select></span></label>
-        <div class="sp-d">勾選後，超過上限會自動切段；第 1 段開頭會自動寫明「共幾段、請先不要回應」。</div>
-        <div class="sp-list" id="spList" hidden></div>
-      </div>
         <div class="prompt" id="prompt"></div>
       </section>
     </div>
@@ -904,7 +897,7 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
     <li><span class="hk">區塊 A</span><span class="ht"><b>科目資訊與轉譯需求</b>：右側可點選額外需求（可不勾）——<b>通用</b>如白話說明、重點摘要、心智圖、答案解析；<b>本科建議</b>如數學的 GeoGebra、SVG 圖檔。想先看成品，點<b>🛠️ 先看本科轉譯完成的範例</b>。</span></li>
     <li><span class="hk st">步驟三</span><span class="ht"><b>開啟 AI 對話</b>：點 Gemini／ChatGPT／Claude，自動複製 Prompt 並開新分頁。</span></li>
     <li><span class="hk st">步驟四</span><span class="ht"><b>執行 VLM 轉譯</b>：在新分頁按 ⌘V／Ctrl+V 貼上 → 上傳檔案 → 送出 → 複製結果。</span></li>
-    <li><span class="hk">區塊 C</span><span class="ht"><b>完整 Prompt 預覽</b>（選用）：檢查要送出的內容，也能複製或下載。<span class="hsub">✂️ <b>分段傳送</b>：AI 有字數上限時勾選，Prompt 會自動切段，依序按「複製第 N 段」貼上。</span></span></li>
+    <li><span class="hk">區塊 C</span><span class="ht"><b>完整 Prompt 預覽</b>（選用）：檢查要送出的內容，也能複製或下載。</span></li>
     <li><span class="hk hd">區塊 D</span><span class="ht"><b>Markdown 修復與預覽工作台</b>（選用）：先按<b>🧹 清空範例</b>，再貼上 AI 回傳的內容；可<b>✨ 一鍵修復</b>。
       <span class="hsub">✏️ <b>左右都能改</b>：D-1 原始碼、D-2 預覽任一邊修改，另一邊即時更新；預覽中選字按 ⌘B／Ctrl+B 變粗體。</span>
       <span class="hsub">📝 <b>複製到 Word</b>：保留標題、表格與圖，數學式自動轉成 ∠、△、°、² 等符號；<b>📄 複製文字</b>只取純文字。</span>
@@ -1415,7 +1408,6 @@ function renderMain(){
   $("prompt").innerHTML = renderPromptHTML(p);
   $("chars").textContent = p.length.toLocaleString();
   renderChips();
-  if(typeof renderSplit==="function" && $("spOn")) renderSplit();
 }
 
 function render(){ applyTheme(); renderSidebar(); renderMain(); syncSample(); }
@@ -1786,46 +1778,6 @@ document.querySelector("aside").addEventListener("scroll",()=>hideTip());
 window.addEventListener("scroll",()=>hideTip(),{passive:true});
 $("chips").addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(!c) return; const id=c.dataset.id; active.has(id)?active.delete(id):active.add(id); renderMain(); });
 
-/* ===== 分段傳送 ===== */
-function splitPrompt(txt,lim){
-  if(txt.length<=lim) return [txt];
-  const budget=lim-90, parts=[]; let cur="";
-  for(let line of txt.split("\n")){
-    while(line.length>budget){ if(cur){ parts.push(cur); cur=""; } parts.push(line.slice(0,budget)); line=line.slice(budget); }
-    const add=(cur?cur+"\n":"")+line;
-    if(add.length>budget){ parts.push(cur); cur=line; } else cur=add;
-  }
-  if(cur) parts.push(cur);
-  const N=parts.length;
-  return parts.map((b,i)=>{
-    const k=i+1;
-    const h = k===1 ? `【第 1／${N} 段】這份指令共 ${N} 段，請先不要回應，等我貼完第 ${N} 段後再開始執行。`
-            : k<N ? `【第 ${k}／${N} 段】請繼續接收，先不要回應。`
-            : `【第 ${N}／${N} 段，最後一段】指令已全部貼完，請依照全部 ${N} 段的內容開始執行。`;
-    return h+"\n\n"+b;
-  });
-}
-var SEGS=[], segDone=new Set(), segKey="";
-function spState(){ try{ return JSON.parse(localStorage.getItem("vlm-split")||"{}"); }catch(e){ return {}; } }
-function spSave(){ try{ localStorage.setItem("vlm-split",JSON.stringify({on:$("spOn").checked,lim:$("spLim").value})); }catch(e){} }
-function renderSplit(){
-  const on=$("spOn").checked, lim=+$("spLim").value, full=buildPrompt();
-  $("splitBox").classList.toggle("on",on);
-  const L=$("spList"); if(!on){ L.hidden=true; SEGS=[]; return; }
-  SEGS=splitPrompt(full,lim);
-  const key=lim+"|"+full; if(key!==segKey){ segKey=key; segDone=new Set(); }
-  L.hidden=false;
-  if(SEGS.length===1){ L.innerHTML=`<div class="sp-ok">✓ 目前 Prompt 共 ${full.length.toLocaleString()} 字元，沒有超過 ${lim.toLocaleString()} 字元，不需分段，照常操作即可。</div>`; return; }
-  L.innerHTML=`<div class="sp-info">Prompt 共 ${full.length.toLocaleString()} 字元，已分成 <b>${SEGS.length} 段</b>。步驟三的 AI 按鈕會先複製<b>第 1 段</b>；送出後回到這裡，依序複製下一段貼上。</div>`+
-    `<div class="sp-btns">`+SEGS.map((t,i)=>`<button type="button" class="sp-b${segDone.has(i)?" done":""}" data-i="${i}">${segDone.has(i)?"✓ ":"📑 "}複製第 ${i+1} 段<small>${t.length.toLocaleString()} 字</small></button>`).join("")+`</div>`;
-}
-$("spList").addEventListener("click",e=>{ const b=e.target.closest(".sp-b"); if(!b) return; const i=+b.dataset.i;
-  copyText(SEGS[i], i<SEGS.length-1 ? `已複製第 ${i+1}／${SEGS.length} 段！貼上送出後，回來複製第 ${i+2} 段` : `已複製最後一段（第 ${SEGS.length} 段）！貼上送出後，再上傳檔案`);
-  segDone.add(i); renderSplit(); });
-{ const st=spState(); if(st.lim) $("spLim").value=st.lim; $("spOn").checked=!!st.on; }
-$("spOn").onchange=()=>{ spSave(); renderSplit(); };
-$("spLim").onchange=()=>{ spSave(); renderSplit(); };
-renderSplit();
 
 /* ===== D 區：Markdown 分段傳送 ===== */
 function mdBlocks(t){
@@ -1912,7 +1864,6 @@ $("copyPrompt").onclick=()=>copyText(buildPrompt(),"已複製 Prompt 至剪貼�
 document.querySelectorAll(".ai").forEach(a=>a.addEventListener("click",()=>{
   // 不阻止連結預設行為：新分頁照常開啟，同時把 Prompt 放進剪貼簿
   const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
-  if($("spOn").checked && SEGS.length>1){ segDone.add(0); copyAndOpen(a,SEGS[0],"已複製第 1／"+SEGS.length+" 段！到 "+a.dataset.ai+" 按 "+(mac?"⌘":"Ctrl")+"+V 貼上送出，再回來複製第 2 段"); renderSplit(); return; }
   copyAndOpen(a,buildPrompt(),"已複製 Prompt！到 "+a.dataset.ai+" 按 "+(mac?"⌘":"Ctrl")+"+V 貼上，再上傳檔案");
 }));
 $("dlPrompt").onclick=()=>download("SYSTEM_PROMPT_"+safeName(cur().s.n)+".md",buildPrompt());
