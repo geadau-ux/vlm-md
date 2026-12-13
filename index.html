@@ -742,6 +742,49 @@ html[data-theme="dark"] .pastehint{--act:#a596e6;--act-soft:#a596e62e;--act-ink:
 html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
 .pastehint .ph-step{border-color:color-mix(in srgb,var(--act) 28%,var(--line))!important}
 .pastehint .ext-tag{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-size:12px;font-weight:700;color:var(--act-ink);background:var(--card);border:1.5px solid color-mix(in srgb,var(--act) 55%,transparent);border-radius:999px;padding:1px 10px;vertical-align:2px}
+/* 區塊 A／C 標題列（圓形代號＋標題＋說明） */
+.sechead{display:flex;align-items:center;gap:16px;padding:18px 24px 16px;border-bottom:1px solid var(--line)}
+.sechead .sh-n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font:800 20px var(--sans);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.sechead .sh-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sechead .sh-t b{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:.3px;line-height:1.3}
+.sechead .sh-t small{font-size:13.5px;color:var(--muted);line-height:1.6}
+.sechead .sh-acts{display:inline-flex;gap:8px;flex:none;flex-wrap:wrap}
+.sechead .sh-btn{flex:none;white-space:nowrap;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans);cursor:pointer;transition:.15s}
+.sechead .sh-btn:hover{border-color:var(--accent);color:var(--accent-ink);transform:translateY(-1px)}
+section.card.win .sechead .sh-n{background:var(--accent)}
+@media (max-width:700px){.sechead{flex-wrap:wrap;padding:14px 16px}.sechead .sh-acts,.sechead>.sh-btn{width:100%}.sechead .sh-acts .sh-btn{flex:1}}
+/* 收合 */
+#benchView .ph-acts .pfold{height:32px;min-width:32px;padding:0 8px;font:700 12.5px var(--sans);border-radius:9px;border:1px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+#benchView .ph-acts .pfold:hover{border-style:solid;border-color:var(--tool);color:var(--tool-ink)}
+.panes.c1:not(.c2),.panes.c2:not(.c1){grid-template-columns:1fr}
+.panes.c1 #pane1>:not(.panehead),.panes.c2 #pane2>:not(.panehead){display:none!important}
+.panes.c1 #pane1 .ph-acts>:not(.pfold),.panes.c2 #pane2 .ph-acts>:not(.pfold){display:none}
+.panes.c1:not(.c2) #pane1,.panes.c2:not(.c1) #pane2{border-bottom:1px solid var(--line)}
+.panes.c1:not(.c2) #pane2,.panes.c2:not(.c1) #pane1{border-left:0}
+.panes.c1.c2{grid-template-columns:1fr 1fr;min-height:0}
+.panes.c1,.panes.c2{min-height:0}
+.panes.c1:not(.c2) #md{min-height:560px}
+.panes.c1 #pane1 .panehead,.panes.c2 #pane2 .panehead{opacity:.85}
+/* D 區標題（藍灰）與引導列狀態 */
+#benchView .sechead .sh-n{background:var(--tool)}
+#benchView .sechead .sh-btn:hover{border-color:var(--tool);color:var(--tool-ink)}
+#benchView .sechead .sh-btn.ggball{border-color:color-mix(in srgb,#7a5cc0 55%,transparent);color:#6a4fb0;text-decoration:none}
+#benchView .bguide{margin:16px 22px 0}
+#benchView .bguide.e{border:1.5px dashed var(--tool);background:color-mix(in srgb,var(--tool-soft) 70%,var(--card));font-size:14.5px}
+#benchView .bguide.f{border:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--ink2);padding:9px 14px}
+#benchView .bguide.f .bg-ic{display:none}
+#benchView .bguide b{color:var(--tool-ink)}
+#benchView .panes{margin-top:12px}
+/* 範例視窗 */
+.smpwrap{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(15,18,25,.5);padding:24px}
+.smpwrap.show{display:flex}
+.smpbox{background:var(--card);border-radius:18px;width:min(900px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.smphead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--tool-soft) 60%,var(--card))}
+.smphead b{display:block;font-size:18px;color:var(--ink)}
+.smphead small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.smphead .zoomclose{position:static;flex:none}
+.smpbody{overflow:auto;padding:20px 26px!important;border:0!important;border-radius:0!important}
+.smpbody .ggbbtn,.smpbody .svgacts{display:none!important}
 </style>
 </head>
 <body>
@@ -805,7 +848,7 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
         </div>
       </div>
       <div class="pastehint">
-          <div class="ph-head"><span class="stephd"><span class="sb">步驟四</span>執行 VLM 轉譯</span><span class="ext-tag">🌐 在 AI 的網頁中操作</span></div>
+          <div class="ph-head"><span class="stephd"><span class="sb">步驟四</span>執行 VLM 轉譯</span><span class="ext-tag">🌐 在你上方選用的 AI 頁面中執行</span></div>
           <div class="ph-steps">
             <div class="ph-step"><button class="ph-zoom" type="button" aria-label="放大檢視">🔍</button><div class="ph-ic">📋</div><b>貼上 Prompt</b><ul class="ph-l"><li>點一下 AI 網頁下方的<mark class="k">輸入框</mark>（打字的地方）</li><li>按 <kbd>⌘V</kbd>／<kbd>Ctrl+V</kbd> <mark class="k">貼上 Prompt</mark></li><li><span class="note">※ 按下步驟三的按鈕時，Prompt 已自動複製好</span></li><li><span class="note">※ 第一次使用，請先登入該 AI 的帳號</span></li></ul></div>
             <div class="ph-arr">→</div>
@@ -814,24 +857,27 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
             <div class="ph-step ph-exit"><button class="ph-zoom" type="button" aria-label="放大檢視">🔍</button><div class="ph-ic">📤</div><b>送出並取得結果</b><ul class="ph-l"><li>按<mark class="k">送出</mark>（通常是 ➤ 箭頭按鈕），稍等 AI 整理完成</li><li>點回覆右上角的<mark class="k">「複製」📋</mark>，複製整理好的內容</li><li>貼到<mark class="k">其他 AI</mark>（如提問機器人、NotebookLM）繼續使用</li><li><span class="note">※ 可當對話文字或知識來源，也能存到筆記、文件</span></li></ul></div>
           </div>
           <div class="ph-optrow">
-            <div class="po-l"><span class="po-ic">🛠️</span><b>修復與預覽</b><span class="opt-tag">選用</span></div>
-            <div class="po-t">想<mark class="k">檢視輸出結果是否正確</mark>？貼過去後，右側會即時顯示排版。<br>若<mark class="k">表格亂、句子斷</mark>或公式跑掉，按<mark class="k">✨ 一鍵修復</mark>或<mark class="k">手動微調</mark>。<span class="note">※ 確認結果正常，可略過這一步</span></div>
-            <button type="button" class="po-go" id="goBench">🛠️ 前往修復與預覽工作台 →</button>
+            <div class="po-l"><span class="po-ic">🛠️</span><b>回到本站加工</b><span class="opt-tag">選用</span></div>
+            <div class="po-t">轉譯結果可直接<mark class="k">複製</mark>，貼到筆記、文件或其他 AI。<br>要<mark class="k">編修排版</mark>或<mark class="k">分段傳送</mark>時，再回到本站工作台。<span class="note">※ 工作台可修復斷行與公式、複製到 Word；結果能直接用就略過</span></div>
+            <button type="button" class="po-go" id="goBench">🛠️ 前往工作台（編修／分段）→</button>
           </div>
         </div>
         </div>
       </section>
     <section class="card hero">
-      <div class="winbar"><div class="dots"><i></i><i></i><i></i></div><span class="blk">A</span><span class="fname">區塊 A｜科目資訊與轉譯需求</span><span class="badge">檢視本科目前的設定；需要時可加選，不加選也能直接進行下一步</span></div>
+      <div class="sechead">
+        <span class="sh-n">A</span>
+        <div class="sh-t"><b>調整 Prompt</b><small>可複選、可不選；下方的 Prompt 會即時更新，選好再按上方步驟三的 AI 按鈕</small></div>
+        <button type="button" class="sh-btn" id="clearAdj">↺ 清除調整</button>
+      </div>
       <div class="inner hero-grid">
       <div class="hero-main">
       <div class="crumb"><span id="crDom"></span><span>›</span><span id="crSub"></span></div>
       <h2 id="title"></h2>
       <div class="focus" id="desc"></div>
       <div class="actions">
-        <button class="btn tint" id="toggleView" data-tip="到工作台，看本科轉譯後的 Markdown 範例與排版效果">🛠️ 先看本科轉譯完成的範例</button>
+        <button class="btn tint" id="toggleView" data-tip="開一個視窗，看本科 AI 轉譯完成後的樣子">🛠️ 先看本科轉譯完成的範例</button>
       </div>
-      <div class="bench-tip">↩ 按上方按鈕，回到 Prompt 頁<br>👇 要檢查<mark class="k">自己的結果</mark>：<span class="nw">在<mark class="k">區塊 D</mark> 按<mark class="k">🧹 清空範例</mark>，</span><span class="nw">再貼上 AI 回傳的內容</span></div>
       </div>
       <aside class="hero-side">
         <div class="hs-ttl">勾選額外的需求<span class="hs-sub">（點按，可不勾）</span></div>
@@ -840,26 +886,37 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
       </div>
     </section>
       <section class="card win">
-        <div class="winbar">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span class="blk">C</span>
-          <span class="fname">區塊 C｜完整 Prompt 預覽</span>
-          <span class="badge" id="badge"></span>
-          <span class="badge cnt"><span id="chars">0</span> 字元</span>
-          <span class="wb-act"><button class="btn" id="dlPrompt">💾 下載（.md）</button><button class="btn" id="copyPrompt">📑 複製 Prompt</button></span>
+        <div class="sechead">
+          <span class="sh-n">C</span>
+          <div class="sh-t"><b>檢視完整 Prompt</b><small>送給 AI 的完整內容（<span id="badge"></span>・<span id="chars">0</span> 字元），可複製或下載</small></div>
+          <span class="sh-acts"><button class="sh-btn" id="dlPrompt">💾 下載（.md）</button><button class="sh-btn" id="copyPrompt">📑 複製 Prompt</button></span>
         </div>
         <div class="prompt" id="prompt"></div>
       </section>
     </div>
 
     <section class="card bench hidden" id="benchView">
-      <div class="winbar"><div class="dots"><i></i><i></i><i></i></div><span class="blk">D</span><span class="fname">區塊 D｜Markdown 修復與預覽工作台</span><span class="badge" id="curTpl"></span></div>
-      <div class="benchhead">
-        <div class="toolbar">
-          <button class="btn sm" id="loadTpl">📄 載入本科範例</button>
-          <button class="btn sm" id="fixMd">✨ 一鍵修復斷行與公式</button>
-          <a class="btn sm ggball hidden" id="ggbAll" href="https://www.geogebra.org/classic" target="_blank" rel="noopener">📐 GeoGebra</a>
-          <button class="btn sm" id="dlMd">💾 下載（.md）</button>
+      <div class="sechead">
+        <span class="sh-n">D</span>
+        <div class="sh-t"><b>檢查與編修轉譯結果</b><small>貼上 AI 回傳的 Markdown，即時排版；可修復、編修、複製到 Word</small></div>
+        <span class="sh-acts">
+          <button class="sh-btn" id="fixMd">✨ 一鍵修復斷行與公式</button>
+          <a class="sh-btn ggball hidden" id="ggbAll" href="https://www.geogebra.org/classic" target="_blank" rel="noopener">📐 GeoGebra</a>
+          <button class="sh-btn" id="dlMd">💾 下載（.md）</button>
+        </span>
+      </div>
+      <div class="bguide" id="benchGuide">
+        <span class="bg-ic">💡</span>
+        <span class="bg-t" id="bgText"></span>
+      </div>
+      <div class="panes" id="panes">
+        <div class="pane" id="pane1">
+          <div class="panehead"><span><span class="blk sm">D-1</span>📝 原始碼</span><span class="ph-acts"><button type="button" class="pbtn" id="copySrc">📑 複製原始碼</button><button type="button" class="clrbtn" id="clearMd">🧹 清空內容</button><button type="button" class="pfold" data-p="1" aria-expanded="true" title="收合 D-1">▾</button></span></div>
+          <textarea id="md" spellcheck="false" placeholder="在 AI 頁面複製轉譯結果後，點這裡按 ⌘V／Ctrl+V 貼上。&#10;貼上的內容會暫存在這台電腦的瀏覽器，下次打開還在。"></textarea>
+        </div>
+        <div class="pane" id="pane2">
+          <div class="panehead"><span><span class="blk sm">D-2</span>👁️ 排版預覽</span><span class="ph-acts"><button type="button" class="pbtn" id="copyPlain">📄 複製文字</button><button type="button" class="pbtn word" id="copyWord">📝 複製到 Word</button><button type="button" class="pfold" data-p="2" aria-expanded="true" title="收合 D-2">▾</button></span></div>
+          <div class="preview" id="preview"></div>
         </div>
       </div>
       <div class="split md" id="mdSplitBox">
@@ -867,21 +924,6 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
           <span class="sp-lim">每段上限 <select id="mdSpLim"><option value="1000">1000 字元</option><option value="2000" selected>2000 字元</option><option value="3000">3000 字元</option><option value="4000">4000 字元</option></select></span></label>
         <div class="sp-d">勾選後，D-1 超過上限會自動切段（不切斷表格與程式碼）；每段開頭會寫明「第幾段、共幾段」。</div>
         <div class="sp-list" id="mdSpList" hidden></div>
-      </div>
-      <div class="bguide" id="benchGuide">
-        <span class="bg-ic">💡</span>
-        <span class="bg-t" id="bgText"></span>
-      </div>
-      <div class="edhint">✏️ 左右兩邊都可以直接修改，另一邊會即時更新。右邊選取文字後按 <kbd>⌘B</kbd>／<kbd>Ctrl+B</kbd> 變粗體、<kbd>⌘I</kbd>／<kbd>Ctrl+I</kbd> 變斜體。</div>
-      <div class="panes">
-        <div class="pane">
-          <div class="panehead"><span><span class="blk sm">D-1</span>📝 Markdown 原始碼</span><span class="ph-acts"><button type="button" class="pbtn" id="copySrc">📑 複製原始碼</button><button type="button" class="clrbtn" id="clearMd">🧹 清空內容</button></span></div>
-          <textarea id="md" spellcheck="false" placeholder="請將 AI 轉譯出來的 Markdown 貼在此處，可即時預覽表格與單行考題排版、一鍵修復斷行，或下載成 .md 檔案…"></textarea>
-        </div>
-        <div class="pane">
-          <div class="panehead"><span><span class="blk sm">D-2</span>👁️ 即時預覽（排版）</span><span class="ph-acts"><button type="button" class="pbtn" id="copyPlain">📄 複製文字</button><button type="button" class="pbtn word" id="copyWord">📝 複製到 Word</button></span></div>
-          <div class="preview" id="preview"></div>
-        </div>
       </div>
     </section>
   </main>
@@ -894,11 +936,11 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
   <ul class="hl">
     <li><span class="hk st">步驟一</span><span class="ht"><b>選擇轉譯領域</b>：在左側點選資料類型，共 7 個領域（含 🎭 情緒分析）。</span></li>
     <li><span class="hk st">步驟二</span><span class="ht"><b>選擇細項科目</b>：滑鼠移進科目泡泡，可輸入<b>外加注重事項</b>（用「、」分隔可加多項），再按<b>確認加入</b>。</span></li>
-    <li><span class="hk">區塊 A</span><span class="ht"><b>科目資訊與轉譯需求</b>：右側可點選額外需求（可不勾）——<b>通用</b>如白話說明、重點摘要、心智圖、答案解析；<b>本科建議</b>如數學的 GeoGebra、SVG 圖檔。想先看成品，點<b>🛠️ 先看本科轉譯完成的範例</b>。</span></li>
+    <li><span class="hk">區塊 A</span><span class="ht"><b>調整 Prompt</b>（選用）：右側可點選額外需求（可不勾）——<b>通用</b>如白話說明、重點摘要、心智圖、答案解析；<b>本科建議</b>如數學的 GeoGebra、SVG 圖檔。想先看成品，點<b>🛠️ 先看本科轉譯完成的範例</b>（開視窗預覽）。</span></li>
     <li><span class="hk st">步驟三</span><span class="ht"><b>開啟 AI 對話</b>：點 Gemini／ChatGPT／Claude，自動複製 Prompt 並開新分頁。</span></li>
     <li><span class="hk st">步驟四</span><span class="ht"><b>執行 VLM 轉譯</b>：在新分頁按 ⌘V／Ctrl+V 貼上 → 上傳檔案 → 送出 → 複製結果。</span></li>
-    <li><span class="hk">區塊 C</span><span class="ht"><b>完整 Prompt 預覽</b>（選用）：檢查要送出的內容，也能複製或下載。</span></li>
-    <li><span class="hk hd">區塊 D</span><span class="ht"><b>Markdown 修復與預覽工作台</b>（選用）：先按<b>🧹 清空範例</b>，再貼上 AI 回傳的內容；可<b>✨ 一鍵修復</b>。
+    <li><span class="hk">區塊 C</span><span class="ht"><b>檢視完整 Prompt</b>（選用）：檢查要送出的內容，也能複製或下載。</span></li>
+    <li><span class="hk hd">區塊 D</span><span class="ht"><b>Markdown 修復與預覽工作台</b>（選用）：把 AI 回傳的內容貼到 D-1（會暫存在這台電腦），D-2 即時排版；可<b>✨ 一鍵修復</b>。
       <span class="hsub">✏️ <b>左右都能改</b>：D-1 原始碼、D-2 預覽任一邊修改，另一邊即時更新；預覽中選字按 ⌘B／Ctrl+B 變粗體。</span>
       <span class="hsub">📝 <b>複製到 Word</b>：保留標題、表格與圖，數學式自動轉成 ∠、△、°、² 等符號；<b>📄 複製文字</b>只取純文字。</span>
       <span class="hsub">✂️ <b>分段傳送</b>：結果太長時自動切段；可勾選<b>複製成純文字</b>，或下載 .md／.txt。</span>
@@ -909,6 +951,10 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
   <div class="hnote">※ 滑鼠停在按鈕上，都會出現功能說明；勾選與分段設定會記在這台電腦的瀏覽器。</div>
 </div>
 <div class="homefab" id="homeFab"></div>
+<div class="smpwrap" id="smpWrap" role="dialog" aria-modal="true" aria-label="本科轉譯範例"><div class="smpbox">
+  <div class="smphead"><div><b id="smpTitle">轉譯範例</b><small>這是示範 AI 轉譯完成後的樣子；實際使用時，請把你自己的結果貼到工作台檢查。</small></div><button class="zoomclose" id="smpClose" aria-label="關閉">✕</button></div>
+  <div class="smpbody preview" id="smpBody"></div>
+</div></div>
 <div class="zoomwrap" id="zoomWrap" role="dialog" aria-modal="true"><div class="zoombox"><button class="zoomclose" id="zoomClose" aria-label="關閉">✕</button><div id="zoomBody"></div></div></div>
 <div class="pgwrap" id="pgWrap" hidden>
   <div class="pgbar"><span class="pgtitle">🧪 HTML 魔法試板</span><button type="button" class="pgclose" id="pgClose">✕ 返回 VLM魔法棒</button></div>
@@ -1403,7 +1449,7 @@ function renderMain(){
   const key = dIdx+"-"+sIdx, changed = key!==lastKey; lastKey = key;
   renderFocus(changed);
   if(changed){ const hero=document.querySelector(".hero"); hero.classList.remove("flash"); void hero.offsetWidth; hero.classList.add("flash"); }
-  $("badge").textContent = b.badge; $("curTpl").textContent = "目前科目：" + s.n;
+  $("badge").textContent = b.badge;
   const p = buildPrompt();
   $("prompt").innerHTML = renderPromptHTML(p);
   $("chars").textContent = p.length.toLocaleString();
@@ -1414,7 +1460,7 @@ function render(){ applyTheme(); renderSidebar(); renderMain(); syncSample(); }
 function syncSample(){
   if(typeof mdBox==="undefined"||!mdBox) return;
   const v=mdBox.value.trim();
-  if(!v || (lastSample!==null && mdBox.value===lastSample)){ if(view==="bench"||v) loadSample(); }
+  /* 工作台不再自動放入範例：保持使用者自己的內容 */
 }
 
 function setView(v){
@@ -1423,9 +1469,6 @@ function setView(v){
   $("benchView").classList.toggle("hidden", v!=="bench");
   $("tabPrompt").classList.toggle("on", v==="prompt");
   $("tabBench").classList.toggle("on", v==="bench");
-  $("toggleView").textContent = v==="prompt" ? "🛠️ 先看本科轉譯完成的範例" : "📋 返回取得 VLM 轉譯 Prompt";
-  $("toggleView").dataset.tip = v==="prompt" ? "到工作台，看本科轉譯後的 Markdown 範例與排版效果" : "回到 Prompt 頁，繼續步驟三、步驟四";
-  if(v==="bench" && !mdBox.value.trim()) loadSample();
   try{ location.hash = v==="bench" ? "workbench" : ""; }catch(e){}
 }
 
@@ -1551,22 +1594,20 @@ function copyGgb(cmds,a){
 }
 function updateGuide(){
   if(typeof renderMdSplit==="function") renderMdSplit();
+  try{ localStorage.setItem("vlm-md-draft",mdBox.value); }catch(e){}
   const g=$("benchGuide"); if(!g) return;
-  const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent), k=mac?"⌘V":"Ctrl+V";
-  const isSample=lastSample!==null && mdBox.value===lastSample, empty=!mdBox.value.trim();
-  document.body.classList.toggle("bsample",isSample);
-  $("clearMd").textContent = isSample ? "🧹 清空範例" : "🧹 清空內容";
-  g.className="bguide"+(isSample?" s":empty?" e":" hidden");
-  $("bgText").innerHTML = isSample
-    ? '下方 <b>D-1 原始碼</b>與 <b>D-2 預覽</b>，目前顯示的是<mark class="k">「'+esc(cur().s.n)+'」轉譯範例</mark>，示範 AI 轉譯完成後的樣子。<br>要檢查自己的結果：<span class="nw">① 按下方 D-1 的<mark class="k">🧹 清空範例</mark></span> → <span class="nw">② 按 <kbd>⌘V</kbd>／<kbd>Ctrl+V</kbd> 貼上 AI 回傳的內容</span>'
-    : '已清空 ✓ 在下方 D-1 點一下，按 <kbd>⌘V</kbd>／<kbd>Ctrl+V</kbd> <mark class="k">貼上 AI 回傳的內容</mark>，<span class="nw">右側會即時顯示排版</span>';
+  const empty=!mdBox.value.trim();
+  g.className="bguide"+(empty?" e":" f");
+  $("bgText").innerHTML = empty
+    ? '<b>還沒有內容：</b><span class="nw">① 在 AI 頁面<mark class="k">複製轉譯結果</mark></span> → <span class="nw">② 在下方 <b>D-1</b> 點一下，按 <kbd>⌘V</kbd>／<kbd>Ctrl+V</kbd> <mark class="k">貼上</mark></span> → <span class="nw">③ <b>D-2</b> 立即顯示排版</span>'
+    : '✏️ 左右都能直接修改，另一邊即時更新；在 D-2 選字按 <kbd>⌘B</kbd>／<kbd>Ctrl+B</kbd> 粗體、<kbd>⌘I</kbd>／<kbd>Ctrl+I</kbd> 斜體。<br><span class="nw"><b>D-1</b>：複製原始碼、清空</span>　<span class="nw"><b>D-2</b>：複製文字、複製到 Word</span>　<span class="nw"><b>上方</b>：一鍵修復、下載</span>　<span class="nw"><b>下方</b>：分段傳送</span>';
 }
 var SVG_PNG=[];
 function renderPreview(){
   GGB_BLOCKS=[]; SVG_BLOCKS=[];
   const pv=$("preview");
   if(mdBox.value.trim()){ PVMAP=[]; pv.innerHTML=md2html(mdBox.value,PVMAP); pv.contentEditable="true"; snapPV(); }
-  else { PVMAP=[]; pv.innerHTML='<p class="ph">左側貼上 Markdown 後，這裡會即時顯示渲染結果。</p>'; pv.contentEditable="false"; }
+  else { PVMAP=[]; pv.innerHTML='<p class="ph">在 D-1 貼上 AI 回傳的 Markdown，這裡會即時顯示排版。</p>'; pv.contentEditable="false"; }
   SVG_PNG=[]; SVG_BLOCKS.forEach((code,k)=>{ const c=cleanSvg(code); if(!c) return; const {w}=svgSize(c); svgToPng(code,2).then(r=>{ SVG_PNG[k]={url:r.url,w}; }).catch(()=>{}); });
   const n=GGB_BLOCKS.reduce((a,b)=>a+b.length,0), gb=$("ggbAll");
   gb.classList.toggle("hidden",!n); gb.innerHTML="📐 GeoGebra 指令（"+n+" 行）↗";
@@ -1776,6 +1817,8 @@ tip.addEventListener("focusout",()=>setTimeout(()=>{ if(!tip.contains(document.a
 $("desc").addEventListener("click",e=>{ const x=e.target.closest(".x"); if(x) removeCustom(x.dataset.key,x.dataset.v); });
 document.querySelector("aside").addEventListener("scroll",()=>hideTip());
 window.addEventListener("scroll",()=>hideTip(),{passive:true});
+$("clearAdj").onclick=()=>{ if(!availIds().some(id=>active.has(id))) return toast("目前沒有勾選額外的需求");
+  active.clear(); renderMain(); toast("已清除額外的需求，Prompt 回到本科預設"); };
 $("chips").addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(!c) return; const id=c.dataset.id; active.has(id)?active.delete(id):active.add(id); renderMain(); });
 
 
@@ -1867,13 +1910,13 @@ document.querySelectorAll(".ai").forEach(a=>a.addEventListener("click",()=>{
   copyAndOpen(a,buildPrompt(),"已複製 Prompt！到 "+a.dataset.ai+" 按 "+(mac?"⌘":"Ctrl")+"+V 貼上，再上傳檔案");
 }));
 $("dlPrompt").onclick=()=>download("SYSTEM_PROMPT_"+safeName(cur().s.n)+".md",buildPrompt());
-$("toggleView").onclick=()=>setView(view==="prompt"?"bench":"prompt");
+$("toggleView").onclick=openSample;
 $("tabPrompt").onclick=()=>setView("prompt");
 /* 步驟四 → 直接前往工作台 */
 $("goBench").onclick=()=>{
   setView("bench");
   window.scrollTo({top:0,behavior:"smooth"});
-  setTimeout(()=>{ const t=$("md"); if(t.value===lastSample){ t.value=""; renderPreview(); } t.focus({preventScroll:true}); },350);
+  setTimeout(()=>{ $("md").focus({preventScroll:true}); },350);
   const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
   toast("已切到修復與預覽工作台，按 "+(mac?"⌘V":"Ctrl+V")+" 貼上 AI 回傳的內容");
 };
@@ -1924,7 +1967,7 @@ document.addEventListener("click",e=>{ if(help.classList.contains("show") && !he
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") help.classList.remove("show"); });
 $("themeBtn").onclick=()=>{ const m=isDark()?"light":"dark"; setMode(m); toast(m==="dark"?"已切換為深色模式 🌙":"已切換為淺色模式 ☀️"); };
 $("tabBench").onclick=()=>setView("bench");
-$("loadTpl").onclick=()=>{ loadSample(); toast("已載入「"+cur().s.n+"」範例"); };
+
 $("fixMd").onclick=()=>{ if(!mdBox.value.trim()) return toast("請先貼上 Markdown 內容"); const before=mdBox.value; mdBox.value=fixMarkdown(before,{unicodeInline:DOMAINS[dIdx].base!=="teach"}); renderPreview(); toast(before===mdBox.value?"沒有需要修復的地方 👍":"已修復斷行與公式！"); };
 $("dlMd").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可下載"); download(safeName(cur().s.n)+"_轉譯結果.md",mdBox.value); };
 
@@ -2092,6 +2135,19 @@ function tex2text(src){
 function markLists(root){ root.querySelectorAll("ul,ol").forEach(l=>{ let k=(parseInt(l.getAttribute("start"),10)||1); [...l.children].forEach(li=>{ if(li.tagName!=="LI") return; li.insertBefore(document.createTextNode(l.tagName==="OL"?(k++)+". ":"・"),li.firstChild); }); }); }
 function texNodes(root){ root.querySelectorAll("code.m1,code.m2,code.m3").forEach(x=>{ const sp=document.createElement("span"); const tx=tex2text(x.textContent).replace(/^\n+|\n+$/g,"").replace(/ *\n */g,"\n");
   tx.split("\n").forEach((ln,ix)=>{ if(ix) sp.appendChild(document.createElement("br")); sp.appendChild(document.createTextNode(ln)); }); if(x.classList.contains("m2")) sp.setAttribute("data-disp","1"); x.replaceWith(sp); }); }
+
+/* D-1／D-2 展開與收合（收合一邊時，另一邊變全寬） */
+function applyFold(){
+  let st={}; try{ st=JSON.parse(localStorage.getItem("vlm-fold")||"{}"); }catch(e){}
+  const P=$("panes"); P.classList.toggle("c1",!!st.c1); P.classList.toggle("c2",!!st.c2);
+  document.querySelectorAll(".pfold").forEach(b=>{ const c=!!st["c"+b.dataset.p]; b.textContent=c?"▸ 展開":"▾"; b.setAttribute("aria-expanded",String(!c)); b.title=(c?"展開":"收合")+" D-"+b.dataset.p; });
+}
+document.querySelectorAll(".pfold").forEach(b=>b.onclick=()=>{
+  let st={}; try{ st=JSON.parse(localStorage.getItem("vlm-fold")||"{}"); }catch(e){}
+  st["c"+b.dataset.p]=!st["c"+b.dataset.p]; try{ localStorage.setItem("vlm-fold",JSON.stringify(st)); }catch(e){}
+  applyFold();
+});
+applyFold();
 /* 複製文字／複製到 Word */
 function wordHTML(){
   const c=$("preview").cloneNode(true);
@@ -2125,8 +2181,27 @@ $("copyWord").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有�
 $("copyPlain").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可複製"); copyText(plainText(),"已複製純文字（不含 Markdown 符號）！"); };
 $("copySrc").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可複製"); copyText(mdBox.value,"已複製 Markdown 原始碼！"); };
 
-$("clearMd").onclick=()=>{ mdBox.value=""; renderPreview(); mdBox.focus(); };
+$("clearMd").onclick=function(){
+  if(!mdBox.value.trim()) return toast("目前已經是空的");
+  if(!this.dataset.arm){ this.dataset.arm="1"; this.textContent="⚠️ 再按一次確定清空"; clearTimeout(this._t); this._t=setTimeout(()=>{ delete this.dataset.arm; this.textContent="🧹 清空內容"; },2500); return; }
+  delete this.dataset.arm; this.textContent="🧹 清空內容"; mdBox.value=""; renderPreview(); mdBox.focus(); };
 mdBox.addEventListener("input",renderPreview);
+/* 先看本科轉譯完成的範例：用視窗顯示，不放進工作台 */
+function openSample(){
+  const g=GGB_BLOCKS, v=SVG_BLOCKS; GGB_BLOCKS=[]; SVG_BLOCKS=[];
+  $("smpBody").innerHTML=md2html(sampleFor(dIdx,sIdx)); GGB_BLOCKS=g; SVG_BLOCKS=v;
+  $("smpBody").querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));
+  $("smpTitle").textContent="🛠️「"+cur().s.n+"」轉譯完成的範例";
+  $("smpWrap").classList.add("show"); $("smpBody").scrollTop=0;
+}
+const closeSample=()=>$("smpWrap").classList.remove("show");
+$("smpClose").onclick=closeSample;
+$("smpWrap").addEventListener("click",e=>{ if(e.target.id==="smpWrap") closeSample(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSample(); });
+/* 還原上次貼上的內容（只存在這台電腦的瀏覽器） */
+try{ const d=localStorage.getItem("vlm-md-draft"); if(d && !mdBox.value.trim()){ mdBox.value=d; } }catch(e){}
+renderPreview();
+
 $("preview").addEventListener("click",e=>{ const a=e.target.closest(".ggbbtn"); if(a) copyGgb(GGB_BLOCKS[+a.dataset.ggb]||[],a); });
 $("ggbAll").addEventListener("click",()=>copyGgb(GGB_BLOCKS.flat(),$("ggbAll")));
 mdBox.addEventListener("keydown",e=>{ if(e.key==="Tab"){ e.preventDefault(); const s=mdBox.selectionStart; mdBox.setRangeText("  ",s,mdBox.selectionEnd,"end"); renderPreview(); }});
