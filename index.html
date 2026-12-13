@@ -834,6 +834,15 @@ aside .sechead #domCount,aside .sechead #subCount{white-space:nowrap;flex:none}
 @media (max-width:700px){
   #bgText .nw{white-space:normal}
 }
+/* 附圖解構：淡綠底色＋左邊線，和題目內文區分 */
+:root{--fig:#5f8f69;--fig-soft:#edf5ee;--fig-ink:#3d6b48}
+html[data-theme="dark"]{--fig:#86b991;--fig-soft:#5f8f6926;--fig-ink:#b9dcc0}
+.preview .fd{background:var(--fig-soft);border-left:4px solid var(--fig);margin:0!important;padding:4px 16px 4px 14px}
+.preview ul.fd,.preview ol.fd{padding-left:36px}
+.preview .fd.fd-s{margin-top:12px!important;padding-top:10px;border-top-right-radius:10px}
+.preview .fd.fd-e{margin-bottom:14px!important;padding-bottom:10px;border-bottom-right-radius:10px}
+.preview .fd-h{color:var(--fig-ink);font-weight:800}
+.preview .fd-h::before{content:"🖼️ ";}
 </style>
 </head>
 <body>
@@ -1686,11 +1695,27 @@ function unwrapOuter(t){
   if(lang==="markdown"||lang==="md"||(lang===""&&/^\s*#{1,6}\s/m.test(inner))) return inner;
   return t;
 }
+/* 標出「附圖解構」區塊：標籤行＋緊接的條列／表格 */
+const FIG_RE=/^\s*【\s*(附圖解構|[^】]{0,10}解構|圖片描述)/;
+function markFig(root){
+  const kids=[...root.children]; let k=0;
+  while(k<kids.length){
+    const el=kids[k];
+    if(/^(P|H[1-6])$/.test(el.tagName) && FIG_RE.test(el.textContent)){
+      const grp=[el]; el.classList.add("fd-h"); let j=k+1;
+      // 標籤和內容在同一段（例如以換行接 • 條列）也算
+      while(j<kids.length){ const n=kids[j], t=n.textContent.trim();
+        if(/^(UL|OL|TABLE|BLOCKQUOTE)$/.test(n.tagName) || (n.tagName==="P" && /^[•・●▪◦\-*]/.test(t) && !FIG_RE.test(t))) { grp.push(n); j++; } else break; }
+      grp.forEach(n=>n.classList.add("fd")); grp[0].classList.add("fd-s"); grp[grp.length-1].classList.add("fd-e");
+      k=j;
+    } else k++;
+  }
+}
 function renderPreview(){
   GGB_BLOCKS=[]; SVG_BLOCKS=[];
   const pv=$("preview");
   { const u=unwrapOuter(mdBox.value); if(u!==mdBox.value){ mdBox.value=u; setTimeout(()=>toast("已自動去掉外層的 ```markdown 包裝，內容可正常排版"),0); } }
-  if(mdBox.value.trim()){ PVMAP=[]; pv.innerHTML=md2html(mdBox.value,PVMAP); pv.contentEditable="true"; snapPV(); }
+  if(mdBox.value.trim()){ PVMAP=[]; pv.innerHTML=md2html(mdBox.value,PVMAP); markFig(pv); pv.contentEditable="true"; snapPV(); }
   else { PVMAP=[]; pv.innerHTML='<p class="ph">在 D-1 貼上 AI 回傳的 Markdown，這裡會即時顯示排版。</p>'; pv.contentEditable="false"; }
   SVG_PNG=[]; SVG_BLOCKS.forEach((code,k)=>{ const c=cleanSvg(code); if(!c) return; const {w}=svgSize(c); svgToPng(code,2).then(r=>{ SVG_PNG[k]={url:r.url,w}; }).catch(()=>{}); });
   const n=GGB_BLOCKS.reduce((a,b)=>a+ggbClean(b).length,0), gb=$("ggbAll");
@@ -2244,6 +2269,10 @@ function wordHTML(){
   c.querySelectorAll(".mblock").forEach(x=>{ const p=document.createElement("p"); p.setAttribute("style","text-align:center;margin:6pt 0"); while(x.firstChild) p.appendChild(x.firstChild); x.replaceWith(p); });
   c.querySelectorAll(".svgb").forEach(g=>{ const k=+g.dataset.svg, png=SVG_PNG[k]; const d=document.createElement("p");
     if(png){ const im=document.createElement("img"); im.src=png.url; im.width=Math.min(420,png.w); d.appendChild(im); } else d.textContent="［SVG 圖形］"; g.replaceWith(d); });
+  c.querySelectorAll(".fd").forEach(x=>{ const st="background:#EDF5EE;border-left:3pt solid #5F8F69;padding:2pt 8pt;margin:0";
+    if(x.tagName==="P"||/^H/.test(x.tagName)) x.setAttribute("style",st+(x.classList.contains("fd-h")?";color:#3D6B48;font-weight:bold":""));
+    else if(x.tagName==="UL"||x.tagName==="OL") x.querySelectorAll("li").forEach(li=>li.setAttribute("style","background:#EDF5EE"));
+    else x.setAttribute("style",st); });
   c.querySelectorAll("[data-b]").forEach(e=>e.removeAttribute("data-b"));
   c.querySelectorAll(".ggb").forEach(g=>{ const cmds=[...g.querySelectorAll("pre code")].map(x=>x.textContent).join("\n"); const d=document.createElement("div");
     d.innerHTML="<p><b>📐 GeoGebra 重建指令</b></p><pre style=\"font-family:Consolas,monospace;font-size:10.5pt;background:#f4f4f4;padding:6pt\">"+esc(cmds)+"</pre>"; g.replaceWith(d); });
@@ -2321,7 +2350,7 @@ $("bnTop").onclick=()=>{ $("benchView").scrollIntoView({behavior:"smooth",block:
 /* 先看本科轉譯完成的範例：用視窗顯示，不放進工作台 */
 function openSample(){
   const g=GGB_BLOCKS, v=SVG_BLOCKS; GGB_BLOCKS=[]; SVG_BLOCKS=[];
-  $("smpBody").innerHTML=md2html(sampleFor(dIdx,sIdx)); GGB_BLOCKS=g; SVG_BLOCKS=v;
+  $("smpBody").innerHTML=md2html(sampleFor(dIdx,sIdx)); markFig($("smpBody")); GGB_BLOCKS=g; SVG_BLOCKS=v;
   $("smpBody").querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));
   $("smpTitle").textContent="🛠️「"+cur().s.n+"」轉譯完成的範例";
   $("smpWrap").classList.add("show"); $("smpBody").scrollTop=0;
