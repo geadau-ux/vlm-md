@@ -803,6 +803,14 @@ body.inbench .benchnav{display:flex}
 .benchnav #bnSplit{grid-template-rows:auto auto;align-content:center}
 .benchnav .tipx::after{left:auto;right:calc(100% + 12px);bottom:50%;transform:translate(0,50%)!important}
 .benchnav .tipx::before{left:auto;right:calc(100% + 1px);bottom:50%;transform:translateY(50%) rotate(-90deg)}
+.mdstat{margin:14px 22px 0;padding:10px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--tool) 35%,var(--line));background:color-mix(in srgb,var(--tool-soft) 45%,var(--card));font-size:13px;color:var(--ink2)}
+.mdstat[hidden]{display:none}
+.mdstat .ms-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.mdstat .ms-row.sub{margin-top:6px;padding-top:6px;border-top:1px dashed color-mix(in srgb,var(--tool) 30%,var(--line))}
+.mdstat .ms-h{font-weight:800;color:var(--tool-ink);margin-right:2px}
+.mdstat .ms-i{white-space:nowrap}
+.mdstat .ms-i b{color:var(--ink);font-size:14px}
+.mdstat .ms-note{flex-basis:100%;font-size:11.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -937,6 +945,7 @@ body.inbench .benchnav{display:flex}
           <div class="preview" id="preview"></div>
         </div>
       </div>
+      <div class="mdstat" id="mdStat" hidden></div>
       <div class="split md" id="mdSplitBox">
         <label class="sp-head"><input type="checkbox" id="mdSpOn"><span class="sp-t">✂️ 分段傳送（給有字數上限的 AI 或筆記工具）</span>
           <span class="sp-lim">每段上限 <select id="mdSpLim"><option value="1000">1000 字元</option><option value="2000" selected>2000 字元</option><option value="3000">3000 字元</option><option value="4000">4000 字元</option></select></span></label>
@@ -1616,6 +1625,7 @@ function copyGgb(cmds,a){
 }
 function updateGuide(){
   if(typeof renderMdSplit==="function") renderMdSplit();
+  if(typeof renderStat==="function") renderStat();
   try{ localStorage.setItem("vlm-md-draft",mdBox.value); }catch(e){}
   const g=$("benchGuide"); if(!g) return;
   const empty=!mdBox.value.trim();
@@ -2209,6 +2219,23 @@ $("clearMd").onclick=function(){
   delete this.dataset.arm; this.textContent="🧹 清空內容"; mdBox.value=""; renderPreview(); mdBox.focus(); };
 mdBox.addEventListener("input",renderPreview);
 
+
+/* 轉譯結果統計與效能估算 */
+function renderStat(){
+  const box=$("mdStat"); if(!box) return; const t=mdBox.value;
+  if(!t.trim()){ box.hidden=true; return; } box.hidden=false;
+  const cjk=(t.match(/[㐀-鿿豈-﫿　-〿＀-￯]/g)||[]).length, other=t.replace(/\s/g,"").length-cjk;
+  const tok=Math.round(cjk*1.1+Math.max(0,other)/4), lines=t.split("\n").length;
+  const H=(t.match(/^#{1,6}\s/gm)||[]).length, T=(t.match(/^\s*\|?\s*:?-{3,}:?\s*\|/gm)||[]).length;
+  const Li=(t.match(/^\s*([-*+]|\d+[.)])\s/gm)||[]).length, pv=$("preview");
+  const F=pv.querySelectorAll("code.m1,code.m2,code.m3").length, G=GGB_BLOCKS.length, S=SVG_BLOCKS.length;
+  const read=Math.max(1,Math.round(cjk/400+other/1000)), seg=n=>splitMd(t,n).length;
+  const it=(ic,lb,v)=>v?`<span class="ms-i">${ic} ${lb} <b>${v.toLocaleString()}</b></span>`:"";
+  box.innerHTML=`<div class="ms-row"><span class="ms-h">📊 這次轉譯結果</span>`+
+    it("🔤","字元",t.length)+it("📄","行",lines)+it("🔖","標題",H)+it("📋","表格",T)+it("•","清單",Li)+it("∑","公式",F)+it("📐","GeoGebra",G)+it("🖼️","SVG 圖",S)+`</div>`+
+    `<div class="ms-row sub"><span class="ms-h">⚡ 效能估算</span><span class="ms-i">約 <b>${tok.toLocaleString()}</b> tokens</span><span class="ms-i">閱讀約 <b>${read}</b> 分鐘</span>`+
+    `<span class="ms-i">分段：2000 字元需 <b>${seg(2000)}</b> 段、4000 字元需 <b>${seg(4000)}</b> 段</span><span class="ms-note">※ token 依中文約 1 字 ≈ 1.1、英文約 4 字元 ≈ 1 粗估，各 AI 略有不同</span></div>`;
+}
 /* 工作台快速移動：一鍵到底部分段傳送／回頂端 */
 $("bnSplit").onclick=()=>{ $("mdSplitBox").scrollIntoView({behavior:"smooth",block:"center"}); const c=$("mdSpOn"); setTimeout(()=>c.focus({preventScroll:true}),400); };
 $("bnTop").onclick=()=>{ $("benchView").scrollIntoView({behavior:"smooth",block:"start"}); };
