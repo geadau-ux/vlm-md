@@ -743,16 +743,16 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
 .pastehint .ph-step{border-color:color-mix(in srgb,var(--act) 28%,var(--line))!important}
 .pastehint .ext-tag{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-size:12px;font-weight:700;color:var(--act-ink);background:var(--card);border:1.5px solid color-mix(in srgb,var(--act) 55%,transparent);border-radius:999px;padding:1px 10px;vertical-align:2px}
 /* 區塊 A／C 標題列（圓形代號＋標題＋說明） */
-.sechead{display:flex;align-items:center;gap:16px;padding:18px 24px 16px;border-bottom:1px solid var(--line)}
-.sechead .sh-n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font:800 20px var(--sans);box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.sechead .sh-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.sechead .sh-t b{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:.3px;line-height:1.3}
-.sechead .sh-t small{font-size:13.5px;color:var(--muted);line-height:1.6}
-.sechead .sh-acts{display:inline-flex;gap:8px;flex:none;flex-wrap:wrap}
-.sechead .sh-btn{flex:none;white-space:nowrap;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans);cursor:pointer;transition:.15s}
-.sechead .sh-btn:hover{border-color:var(--accent);color:var(--accent-ink);transform:translateY(-1px)}
-section.card.win .sechead .sh-n{background:var(--accent)}
-@media (max-width:700px){.sechead{flex-wrap:wrap;padding:14px 16px}.sechead .sh-acts,.sechead>.sh-btn{width:100%}.sechead .sh-acts .sh-btn{flex:1}}
+section>.sechead{display:flex;align-items:center;gap:16px;padding:18px 24px 16px;border-bottom:1px solid var(--line)}
+section>.sechead .sh-n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font:800 20px var(--sans);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+section>.sechead .sh-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+section>.sechead .sh-t b{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:.3px;line-height:1.3}
+section>.sechead .sh-t small{font-size:13.5px;color:var(--muted);line-height:1.6}
+section>.sechead .sh-acts{display:inline-flex;gap:8px;flex:none;flex-wrap:wrap}
+section>.sechead .sh-btn{flex:none;white-space:nowrap;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans);cursor:pointer;transition:.15s}
+section>.sechead .sh-btn:hover{border-color:var(--accent);color:var(--accent-ink);transform:translateY(-1px)}
+section.card.win section>.sechead .sh-n{background:var(--accent)}
+@media (max-width:700px){section>.sechead{flex-wrap:wrap;padding:14px 16px}section>.sechead .sh-acts,section>.sechead>.sh-btn{width:100%}section>.sechead .sh-acts .sh-btn{flex:1}}
 /* 收合 */
 #benchView .ph-acts .pfold{height:32px;min-width:32px;padding:0 8px;font:700 12.5px var(--sans);border-radius:9px;border:1px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
 #benchView .ph-acts .pfold:hover{border-style:solid;border-color:var(--tool);color:var(--tool-ink)}
@@ -766,9 +766,9 @@ section.card.win .sechead .sh-n{background:var(--accent)}
 .panes.c1:not(.c2) #md{min-height:560px}
 .panes.c1 #pane1 .panehead,.panes.c2 #pane2 .panehead{opacity:.85}
 /* D 區標題（藍灰）與引導列狀態 */
-#benchView .sechead .sh-n{background:var(--tool)}
-#benchView .sechead .sh-btn:hover{border-color:var(--tool);color:var(--tool-ink)}
-#benchView .sechead .sh-btn.ggball{border-color:color-mix(in srgb,#7a5cc0 55%,transparent);color:#6a4fb0;text-decoration:none}
+#benchView>.sechead .sh-n{background:var(--tool)}
+#benchView>.sechead .sh-btn:hover{border-color:var(--tool);color:var(--tool-ink)}
+#benchView>.sechead .sh-btn.ggball{border-color:color-mix(in srgb,#7a5cc0 55%,transparent);color:#6a4fb0;text-decoration:none}
 #benchView .bguide{margin:16px 22px 0}
 #benchView .bguide.e{border:1.5px dashed var(--tool);background:color-mix(in srgb,var(--tool-soft) 70%,var(--card));font-size:14.5px}
 #benchView .bguide.f{border:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--ink2);padding:9px 14px}
@@ -811,6 +811,25 @@ body.inbench .benchnav{display:flex}
 .mdstat .ms-i{white-space:nowrap}
 .mdstat .ms-i b{color:var(--ink);font-size:14px}
 .mdstat .ms-note{flex-basis:100%;font-size:11.5px;color:var(--muted)}
+/* 左側欄可調寬度／收合（桌機） */
+.sbres{display:none}
+@media (min-width:961px){
+  .wrap{grid-template-columns:var(--sbw,325px) 14px 1fr;column-gap:10px}
+  .wrap.sbc{grid-template-columns:14px 1fr}
+  .wrap.sbc>aside{display:none}
+  .sbres{display:flex;position:sticky;top:86px;height:calc(100vh - 106px);align-items:center;justify-content:center;cursor:col-resize;border-radius:8px;touch-action:none}
+  .sbres:hover,.sbres:focus-visible,body.sbdrag .sbres{background:color-mix(in srgb,var(--accent) 10%,transparent);outline:none}
+  .sbgrip{width:4px;height:56px;border-radius:4px;background:var(--line);transition:.15s}
+  .sbres:hover .sbgrip,body.sbdrag .sbgrip{background:var(--accent);height:90px}
+  .wrap.sbc .sbres{cursor:default}
+  .wrap.sbc .sbgrip{display:none}
+  .sbtog{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:24px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:11px;cursor:pointer;box-shadow:0 2px 6px var(--shadow);padding:0}
+  .sbtog:hover{color:#fff;background:var(--accent);border-color:var(--accent)}
+  .wrap.sbc .sbtog{top:0;height:72px;color:var(--accent-ink);border-color:var(--accent)}
+  body.sbdrag{cursor:col-resize;user-select:none}
+}
+aside .sechead .stephd{white-space:nowrap}
+aside .sechead #domCount,aside .sechead #subCount{white-space:nowrap;flex:none}
 </style>
 </head>
 <body>
@@ -858,7 +877,10 @@ body.inbench .benchnav{display:flex}
       <div class="subjects" id="subjects"></div>
     </div>
   </aside>
-
+  <div class="sbres" id="sbRes" role="separator" aria-orientation="vertical" aria-label="拖曳調整左側欄寬度" tabindex="0">
+    <span class="sbgrip"></span>
+    <button type="button" class="sbtog" id="sbTog" title="收合左側欄">◀</button>
+  </div>
   <main>
 
     <div id="promptView" style="display:flex;flex-direction:column;gap:18px">
@@ -962,20 +984,20 @@ body.inbench .benchnav{display:flex}
   <div class="hhead"><b>💡 使用提示</b><button class="mclose" id="helpClose" aria-label="關閉">✕</button></div>
   <ul class="hl">
     <li><span class="hk st">步驟一</span><span class="ht"><b>選擇轉譯領域</b>：在左側點選資料類型，共 7 個領域（含 🎭 情緒分析）。</span></li>
-    <li><span class="hk st">步驟二</span><span class="ht"><b>選擇細項科目</b>：滑鼠移進科目泡泡，可輸入<b>外加注重事項</b>（用「、」分隔可加多項），再按<b>確認加入</b>。</span></li>
-    <li><span class="hk">區塊 A</span><span class="ht"><b>調整 Prompt</b>（選用）：右側可點選額外需求（可不勾）——<b>通用</b>如白話說明、重點摘要、心智圖、答案解析；<b>本科建議</b>如數學的 GeoGebra、SVG 圖檔。想先看成品，點<b>🛠️ 先看本科轉譯完成的範例</b>（開視窗預覽）。</span></li>
-    <li><span class="hk st">步驟三</span><span class="ht"><b>開啟 AI 對話</b>：點 Gemini／ChatGPT／Claude，自動複製 Prompt 並開新分頁。</span></li>
-    <li><span class="hk st">步驟四</span><span class="ht"><b>執行 VLM 轉譯</b>：在新分頁按 ⌘V／Ctrl+V 貼上 → 上傳檔案 → 送出 → 複製結果。</span></li>
-    <li><span class="hk">區塊 C</span><span class="ht"><b>檢視完整 Prompt</b>（選用）：檢查要送出的內容，也能複製或下載。</span></li>
-    <li><span class="hk hd">區塊 D</span><span class="ht"><b>Markdown 修復與預覽工作台</b>（選用）：把 AI 回傳的內容貼到 D-1（會暫存在這台電腦），D-2 即時排版；可<b>✨ 一鍵修復</b>。
-      <span class="hsub">✏️ <b>左右都能改</b>：D-1 原始碼、D-2 預覽任一邊修改，另一邊即時更新；預覽中選字按 ⌘B／Ctrl+B 變粗體。</span>
-      <span class="hsub">📝 <b>複製到 Word</b>：保留標題、表格與圖，數學式自動轉成 ∠、△、°、² 等符號；<b>📄 複製文字</b>只取純文字。</span>
-      <span class="hsub">✂️ <b>分段傳送</b>：結果太長時自動切段；可勾選<b>複製成純文字</b>，或下載 .md／.txt。</span>
-      <span class="hsub">🖼️ <b>SVG 圖形</b>：可複製 SVG，或下載 SVG／PNG 圖檔放進講義、簡報。</span>
-      <span class="hsub">📐 <b>數學圖形</b>：在 D-2 預覽點<b>「複製並開啟 GeoGebra」</b>，到 GeoGebra 左側的<b>輸入列</b>按 ⌘V／Ctrl+V 貼上，就會畫出圖形。<span class="hlinks">📖 GeoGebra 官方說明（英文）：<a href="https://geogebra.github.io/docs/manual/en/Input_Bar" target="_blank" rel="noopener">輸入列怎麼用 ↗</a><a href="https://geogebra.github.io/docs/manual/en/Commands" target="_blank" rel="noopener">所有指令一覽 ↗</a></span></span></span></li>
+    <li><span class="hk st">步驟二</span><span class="ht"><b>選擇細項科目</b>：滑鼠移進科目泡泡，可輸入<b>外加注重事項</b>（用「、」分隔可加多項），再按<b>確認加入</b>。<span class="hsub">↔️ 左側欄可拖曳右邊的<b>分隔線</b>調整寬度，按 <b>◀</b> 收合、<b>▶</b> 展開。</span></span></li>
+    <li><span class="hk st">步驟三</span><span class="ht"><b>開啟 AI 對話</b>：點 Gemini／ChatGPT／Claude，自動複製 Prompt 並開新分頁。<span class="hsub">※ 要加選額外需求，請先在下方<b>區塊 A</b> 勾好，再按 AI 按鈕。</span></span></li>
+    <li><span class="hk st">步驟四</span><span class="ht"><b>執行 VLM 轉譯</b>（在你選用的 AI 頁面中執行）：按 ⌘V／Ctrl+V 貼上 → 上傳檔案 → 送出 → 複製結果。<span class="hsub">轉譯結果可直接貼到筆記、文件或其他 AI；要編修或分段傳送，再回本站工作台（區塊 D）。</span></span></li>
+    <li><span class="hk">區塊 A</span><span class="ht"><b>調整 Prompt</b>（選用）：可點選額外需求——<b>通用</b>如白話說明、重點摘要、心智圖、答案解析；<b>本科建議</b>如數學的 GeoGebra、SVG 圖檔；按 <b>↺ 清除調整</b>可全部取消。想先看成品，點 <b>🛠️ 先看本科轉譯完成的範例</b>（開視窗預覽）。</span></li>
+    <li><span class="hk">區塊 C</span><span class="ht"><b>檢視完整 Prompt</b>（選用）：檢查要送給 AI 的內容與字數，也能複製或下載。</span></li>
+    <li><span class="hk hd">區塊 D</span><span class="ht"><b>檢查與編修轉譯結果</b>（工作台，選用）：打開是空白的，把 AI 回傳的內容貼到 <b>D-1</b>，<b>D-2</b> 即時排版；內容會暫存在這台電腦。
+      <span class="hsub">✏️ <b>左右都能改</b>：任一邊修改，另一邊即時更新；D-2 選字按 ⌘B／Ctrl+B 粗體。按 <b>▾</b> 可收合其中一邊，另一邊變全寬。</span>
+      <span class="hsub">✨ <b>上方</b>：一鍵修復斷行與公式、下載 .md。 📝 <b>D-2</b>：複製到 Word（數學式自動轉成 ∠、△、°、² 等符號）、複製文字。</span>
+      <span class="hsub">📊 <b>統計列</b>：顯示字元、標題、表格、公式等數量與 token 估算。 ✂️ <b>分段傳送</b>：太長時自動切段，可複製成純文字或下載 .md／.txt。</span>
+      <span class="hsub">⬇️ 右下角 <b>✂️⬇</b> 一鍵跳到分段傳送、<b>⬆</b> 回頂端。 🖼️ <b>SVG 圖形</b>可下載 SVG／PNG。</span>
+      <span class="hsub">📐 <b>數學圖形</b>：在 D-2 點<b>「複製並開啟 GeoGebra」</b>，到 GeoGebra 左側的<b>輸入列</b>按 ⌘V／Ctrl+V 貼上，就會畫出圖形。<span class="hlinks">📖 GeoGebra 官方說明（英文）：<a href="https://geogebra.github.io/docs/manual/en/Input_Bar" target="_blank" rel="noopener">輸入列怎麼用 ↗</a><a href="https://geogebra.github.io/docs/manual/en/Commands" target="_blank" rel="noopener">所有指令一覽 ↗</a></span></span></span></li>
     <li><span class="hk hd">頁尾</span><span class="ht"><b>🧪 HTML 魔法試板</b>（選用）：開啟或貼上 HTML 即時預覽；可在預覽中直接編輯、用螢光筆標示（左側程式碼同步標色），再下載 HTML、PNG 或 PDF。</span></li>
   </ul>
-  <div class="hnote">※ 滑鼠停在按鈕上，都會出現功能說明；勾選與分段設定會記在這台電腦的瀏覽器。</div>
+  <div class="hnote">※ 滑鼠停在按鈕上，都會出現功能說明；勾選、分段、收合與左側欄寬度等設定，會記在這台電腦的瀏覽器。</div>
 </div>
 <div class="homefab" id="homeFab"></div>
 <div class="benchnav" id="benchNav" aria-label="工作台快速移動">
@@ -1933,7 +1955,7 @@ $("mdSpList").addEventListener("click",e=>{
   if(st.lim) $("mdSpLim").value=st.lim; $("mdSpOn").checked=!!st.on; }
 const mdSpSave=()=>{ try{ localStorage.setItem("vlm-split-md",JSON.stringify({on:$("mdSpOn").checked,lim:$("mdSpLim").value})); }catch(e){} };
 $("mdSpOn").onchange=()=>{ mdSpSave(); renderMdSplit(); };
-$("mdSpLim").onchange=()=>{ mdSpSave(); renderMdSplit(); };
+$("mdSpLim").onchange=()=>{ mdSpSave(); renderMdSplit(); if(typeof renderStat==="function") renderStat(); };
 renderMdSplit();
 $("copyPrompt").onclick=()=>copyText(buildPrompt(),"已複製 Prompt 至剪貼簿！");
 document.querySelectorAll(".ai").forEach(a=>a.addEventListener("click",()=>{
@@ -2229,13 +2251,35 @@ function renderStat(){
   const H=(t.match(/^#{1,6}\s/gm)||[]).length, T=(t.match(/^\s*\|?\s*:?-{3,}:?\s*\|/gm)||[]).length;
   const Li=(t.match(/^\s*([-*+]|\d+[.)])\s/gm)||[]).length, pv=$("preview");
   const F=pv.querySelectorAll("code.m1,code.m2,code.m3").length, G=GGB_BLOCKS.length, S=SVG_BLOCKS.length;
-  const read=Math.max(1,Math.round(cjk/400+other/1000)), seg=n=>splitMd(t,n).length;
+  const seg=n=>splitMd(t,n).length;
   const it=(ic,lb,v)=>v?`<span class="ms-i">${ic} ${lb} <b>${v.toLocaleString()}</b></span>`:"";
   box.innerHTML=`<div class="ms-row"><span class="ms-h">📊 這次轉譯結果</span>`+
     it("🔤","字元",t.length)+it("📄","行",lines)+it("🔖","標題",H)+it("📋","表格",T)+it("•","清單",Li)+it("∑","公式",F)+it("📐","GeoGebra",G)+it("🖼️","SVG 圖",S)+`</div>`+
-    `<div class="ms-row sub"><span class="ms-h">⚡ 效能估算</span><span class="ms-i">約 <b>${tok.toLocaleString()}</b> tokens</span><span class="ms-i">閱讀約 <b>${read}</b> 分鐘</span>`+
-    `<span class="ms-i">分段：2000 字元需 <b>${seg(2000)}</b> 段、4000 字元需 <b>${seg(4000)}</b> 段</span><span class="ms-note">※ token 依中文約 1 字 ≈ 1.1、英文約 4 字元 ≈ 1 粗估，各 AI 略有不同</span></div>`;
+    `<div class="ms-row sub"><span class="ms-h">⚡ 效能估算</span><span class="ms-i">約 <b>${tok.toLocaleString()}</b> tokens</span>`+
+    `<span class="ms-i">分段：每段上限 <b>${(+$("mdSpLim").value).toLocaleString()}</b> 字元，需 <b>${seg(+$("mdSpLim").value)}</b> 段</span><span class="ms-note">※ token 依中文約 1 字 ≈ 1.1、英文約 4 字元 ≈ 1 粗估，各 AI 略有不同</span></div>`;
 }
+
+/* 左側欄：拖曳分隔線調整寬度，可收合 */
+(function(){
+  const W=document.querySelector(".wrap"), H=$("sbRes"), T=$("sbTog"), MIN=280, MAX=520;
+  let st={w:325,c:false}; try{ Object.assign(st,JSON.parse(localStorage.getItem("vlm-sidebar")||"{}")); }catch(e){}
+  const save=()=>{ try{ localStorage.setItem("vlm-sidebar",JSON.stringify(st)); }catch(e){} };
+  const apply=()=>{ W.style.setProperty("--sbw",st.w+"px"); W.classList.toggle("sbc",st.c);
+    T.textContent=st.c?"▶":"◀"; T.title=st.c?"展開左側欄":"收合左側欄"; H.setAttribute("aria-label",st.c?"左側欄已收合，點按鈕展開":"拖曳調整左側欄寬度"); };
+  apply();
+  T.addEventListener("click",e=>{ e.stopPropagation(); st.c=!st.c; if(!st.c && st.w<MIN) st.w=325; apply(); save(); });
+  T.addEventListener("pointerdown",e=>e.stopPropagation());
+  H.addEventListener("pointerdown",e=>{
+    if(st.c) return; e.preventDefault(); H.setPointerCapture(e.pointerId); document.body.classList.add("sbdrag");
+    const x0=W.querySelector("aside").getBoundingClientRect().left;
+    const w0=st.w;
+    const mv=ev=>{ const w=ev.clientX-x0; if(w<MIN-80){ st.c=true; } else { st.c=false; st.w=Math.max(MIN,Math.min(MAX,Math.round(w))); } apply(); };
+    const up=()=>{ H.removeEventListener("pointermove",mv); H.removeEventListener("pointerup",up); document.body.classList.remove("sbdrag"); if(st.c) st.w=Math.max(w0,MIN); save(); };
+    H.addEventListener("pointermove",mv); H.addEventListener("pointerup",up);
+  });
+  H.addEventListener("dblclick",()=>{ st.c=false; st.w=325; apply(); save(); });
+  H.addEventListener("keydown",e=>{ if(e.key==="ArrowLeft"){ st.w=Math.max(MIN,st.w-20); } else if(e.key==="ArrowRight"){ st.c=false; st.w=Math.min(MAX,st.w+20); } else return; e.preventDefault(); apply(); save(); });
+})();
 /* 工作台快速移動：一鍵到底部分段傳送／回頂端 */
 $("bnSplit").onclick=()=>{ $("mdSplitBox").scrollIntoView({behavior:"smooth",block:"center"}); const c=$("mdSpOn"); setTimeout(()=>c.focus({preventScroll:true}),400); };
 $("bnTop").onclick=()=>{ $("benchView").scrollIntoView({behavior:"smooth",block:"start"}); };
