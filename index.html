@@ -785,6 +785,24 @@ section.card.win .sechead .sh-n{background:var(--accent)}
 .smphead .zoomclose{position:static;flex:none}
 .smpbody{overflow:auto;padding:20px 26px!important;border:0!important;border-radius:0!important}
 .smpbody .ggbbtn,.smpbody .svgacts{display:none!important}
+/* 工作台：D-1／D-2 高度配合螢幕，內容在框內捲動 */
+#benchView .panes{height:clamp(420px,calc(100vh - 330px),640px);min-height:0!important}
+#benchView .pane{min-height:0}
+#benchView #md{min-height:0!important;height:auto}
+#benchView .preview{min-height:0;max-height:none}
+#benchView .panes.c1,#benchView .panes.c2{height:auto}
+#benchView .panes.c1:not(.c2) #pane2 .preview,#benchView .panes.c2:not(.c1) #pane1 #md{height:clamp(420px,calc(100vh - 330px),640px);flex:none}
+#benchView .panes.c1.c2{height:auto}
+@media (max-width:900px){#benchView .panes{height:auto}#benchView #md,#benchView .preview{height:60vh;flex:none}}
+/* 快速移動按鈕 */
+.benchnav{position:fixed;right:18px;bottom:84px;z-index:46;display:none;flex-direction:column;gap:8px}
+body.inbench .benchnav{display:flex}
+.benchnav button{width:48px;height:48px;display:grid;place-items:center;padding:0;font-size:18px!important;line-height:1;border-radius:50%;border:1.5px solid var(--tool);background:var(--card);color:var(--tool-ink);font:700 13px var(--sans);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.15);transition:.15s}
+.benchnav button:hover{background:var(--tool);color:#fff;transform:translateY(-1px)}
+.benchnav button small{font-size:11px;margin-top:-6px}
+.benchnav #bnSplit{grid-template-rows:auto auto;align-content:center}
+.benchnav .tipx::after{left:auto;right:calc(100% + 12px);bottom:50%;transform:translate(0,50%)!important}
+.benchnav .tipx::before{left:auto;right:calc(100% + 1px);bottom:50%;transform:translateY(50%) rotate(-90deg)}
 </style>
 </head>
 <body>
@@ -951,6 +969,10 @@ section.card.win .sechead .sh-n{background:var(--accent)}
   <div class="hnote">※ 滑鼠停在按鈕上，都會出現功能說明；勾選與分段設定會記在這台電腦的瀏覽器。</div>
 </div>
 <div class="homefab" id="homeFab"></div>
+<div class="benchnav" id="benchNav" aria-label="工作台快速移動">
+  <button type="button" id="bnSplit" class="tipx" style="--tc:var(--tool)" data-tip="跳到底部：分段傳送" aria-label="跳到底部的分段傳送">✂️<small>⬇</small></button>
+  <button type="button" id="bnTop" class="tipx" style="--tc:var(--tool)" data-tip="回到工作台頂端" aria-label="回到工作台頂端">⬆</button>
+</div>
 <div class="smpwrap" id="smpWrap" role="dialog" aria-modal="true" aria-label="本科轉譯範例"><div class="smpbox">
   <div class="smphead"><div><b id="smpTitle">轉譯範例</b><small>這是示範 AI 轉譯完成後的樣子；實際使用時，請把你自己的結果貼到工作台檢查。</small></div><button class="zoomclose" id="smpClose" aria-label="關閉">✕</button></div>
   <div class="smpbody preview" id="smpBody"></div>
@@ -2186,6 +2208,10 @@ $("clearMd").onclick=function(){
   if(!this.dataset.arm){ this.dataset.arm="1"; this.textContent="⚠️ 再按一次確定清空"; clearTimeout(this._t); this._t=setTimeout(()=>{ delete this.dataset.arm; this.textContent="🧹 清空內容"; },2500); return; }
   delete this.dataset.arm; this.textContent="🧹 清空內容"; mdBox.value=""; renderPreview(); mdBox.focus(); };
 mdBox.addEventListener("input",renderPreview);
+
+/* 工作台快速移動：一鍵到底部分段傳送／回頂端 */
+$("bnSplit").onclick=()=>{ $("mdSplitBox").scrollIntoView({behavior:"smooth",block:"center"}); const c=$("mdSpOn"); setTimeout(()=>c.focus({preventScroll:true}),400); };
+$("bnTop").onclick=()=>{ $("benchView").scrollIntoView({behavior:"smooth",block:"start"}); };
 /* 先看本科轉譯完成的範例：用視窗顯示，不放進工作台 */
 function openSample(){
   const g=GGB_BLOCKS, v=SVG_BLOCKS; GGB_BLOCKS=[]; SVG_BLOCKS=[];
