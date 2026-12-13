@@ -716,7 +716,7 @@ html[data-theme="dark"] .tipx::after{background:color-mix(in srgb,var(--tc) 22%,
 #benchView .ph-acts .pbtn,#benchView .ph-acts .clrbtn{height:32px;padding:0 12px;font-size:13px;border-radius:9px;box-sizing:border-box;box-shadow:none;animation:none}
 #benchView .ph-acts .clrbtn{border-width:1.5px}
 body.bsample #benchView #clearMd{box-shadow:0 0 0 3px color-mix(in srgb,var(--tool) 25%,transparent)}
-@media (max-width:1180px){#benchView .panehead{flex-wrap:wrap}#benchView .ph-acts{margin-left:auto}}
+@media (max-width:1180px){#benchView .panehead{flex-wrap:wrap;row-gap:6px}#benchView .panehead>span:first-child{flex:1 0 auto;overflow:visible}#benchView .ph-acts{margin-left:auto}}
 .preview .svgb{border:1.5px solid #3f8f86;border-radius:12px;overflow:hidden;margin:12px 0;background:var(--card)}
 .preview .svgh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:rgba(63,143,134,.12);font-size:13px;font-weight:700;color:#2f6f68}
 html[data-theme="dark"] .preview .svgh{color:#9fd8d0}
@@ -743,12 +743,12 @@ html[data-theme="dark"] .pastehint .stephd .sb{background:#d2945f!important}
 .pastehint .ph-step{border-color:color-mix(in srgb,var(--act) 28%,var(--line))!important}
 .pastehint .ext-tag{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-size:12px;font-weight:700;color:var(--act-ink);background:var(--card);border:1.5px solid color-mix(in srgb,var(--act) 55%,transparent);border-radius:999px;padding:1px 10px;vertical-align:2px}
 /* 區塊 A／C 標題列（圓形代號＋標題＋說明） */
-section>.sechead{display:flex;align-items:center;gap:16px;padding:18px 24px 16px;border-bottom:1px solid var(--line)}
+section>.sechead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:18px 24px 16px;border-bottom:1px solid var(--line)}
 section>.sechead .sh-n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font:800 20px var(--sans);box-shadow:0 2px 6px rgba(0,0,0,.15)}
-section>.sechead .sh-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+section>.sechead .sh-t{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:3px}
 section>.sechead .sh-t b{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:.3px;line-height:1.3}
 section>.sechead .sh-t small{font-size:13.5px;color:var(--muted);line-height:1.6}
-section>.sechead .sh-acts{display:inline-flex;gap:8px;flex:none;flex-wrap:wrap}
+section>.sechead .sh-acts{display:inline-flex;gap:8px;flex:none;flex-wrap:wrap;margin-left:auto}
 section>.sechead .sh-btn{flex:none;white-space:nowrap;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans);cursor:pointer;transition:.15s}
 section>.sechead .sh-btn:hover{border-color:var(--accent);color:var(--accent-ink);transform:translateY(-1px)}
 section.card.win section>.sechead .sh-n{background:var(--accent)}
@@ -830,6 +830,10 @@ body.inbench .benchnav{display:flex}
 }
 aside .sechead .stephd{white-space:nowrap}
 aside .sechead #domCount,aside .sechead #subCount{white-space:nowrap;flex:none}
+@media (hover:none){.tipx::after,.tipx::before{display:none}}
+@media (max-width:700px){
+  #bgText .nw{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -991,10 +995,10 @@ aside .sechead #domCount,aside .sechead #subCount{white-space:nowrap;flex:none}
     <li><span class="hk">區塊 C</span><span class="ht"><b>檢視完整 Prompt</b>（選用）：檢查要送給 AI 的內容與字數，也能複製或下載。</span></li>
     <li><span class="hk hd">區塊 D</span><span class="ht"><b>檢查與編修轉譯結果</b>（工作台，選用）：打開是空白的，把 AI 回傳的內容貼到 <b>D-1</b>，<b>D-2</b> 即時排版；內容會暫存在這台電腦。
       <span class="hsub">✏️ <b>左右都能改</b>：任一邊修改，另一邊即時更新；D-2 選字按 ⌘B／Ctrl+B 粗體。按 <b>▾</b> 可收合其中一邊，另一邊變全寬。</span>
-      <span class="hsub">✨ <b>上方</b>：一鍵修復斷行與公式、下載 .md。 📝 <b>D-2</b>：複製到 Word（數學式自動轉成 ∠、△、°、² 等符號）、複製文字。</span>
+      <span class="hsub">✨ <b>上方</b>：一鍵修復斷行、標題與公式，下載 .md。AI 把整份回答包在 ```markdown 裡時，貼上會自動拆掉外層。 📝 <b>D-2</b>：複製到 Word（數學式自動轉成 ∠、△、°、² 等符號）、複製文字。</span>
       <span class="hsub">📊 <b>統計列</b>：顯示字元、標題、表格、公式等數量與 token 估算。 ✂️ <b>分段傳送</b>：太長時自動切段，可複製成純文字或下載 .md／.txt。</span>
       <span class="hsub">⬇️ 右下角 <b>✂️⬇</b> 一鍵跳到分段傳送、<b>⬆</b> 回頂端。 🖼️ <b>SVG 圖形</b>可下載 SVG／PNG。</span>
-      <span class="hsub">📐 <b>數學圖形</b>：在 D-2 點<b>「複製並開啟 GeoGebra」</b>，到 GeoGebra 左側的<b>輸入列</b>按 ⌘V／Ctrl+V 貼上，就會畫出圖形。<span class="hlinks">📖 GeoGebra 官方說明（英文）：<a href="https://geogebra.github.io/docs/manual/en/Input_Bar" target="_blank" rel="noopener">輸入列怎麼用 ↗</a><a href="https://geogebra.github.io/docs/manual/en/Commands" target="_blank" rel="noopener">所有指令一覽 ↗</a></span></span></span></li>
+      <span class="hsub">📐 <b>數學圖形</b>：在 D-2 點<b>「複製並開啟 GeoGebra」</b>，到 GeoGebra 左側的<b>輸入列</b>按 ⌘V／Ctrl+V 貼上，<b>再按 Enter</b> 就會畫出圖形；有多張圖時，上方的 <b>📐 GeoGebra 指令</b> 可一次複製全部。全形符號、×、²、√ 等會自動換成 GeoGebra 認得的寫法。<span class="hlinks">📖 GeoGebra 官方說明（英文）：<a href="https://geogebra.github.io/docs/manual/en/Input_Bar" target="_blank" rel="noopener">輸入列怎麼用 ↗</a><a href="https://geogebra.github.io/docs/manual/en/Commands" target="_blank" rel="noopener">所有指令一覽 ↗</a></span></span></span></li>
     <li><span class="hk hd">頁尾</span><span class="ht"><b>🧪 HTML 魔法試板</b>（選用）：開啟或貼上 HTML 即時預覽；可在預覽中直接編輯、用螢光筆標示（左側程式碼同步標色），再下載 HTML、PNG 或 PDF。</span></li>
   </ul>
   <div class="hnote">※ 滑鼠停在按鈕上，都會出現功能說明；勾選、分段、收合與左側欄寬度等設定，會記在這台電腦的瀏覽器。</div>
@@ -1067,7 +1071,7 @@ const EXTRAS = [
  {id:"script",tip:"在最後附上完整口白逐字稿，依時間分段，只改錯字不改寫。",label:"文末附完整逐字稿",text:"- **文末附完整逐字稿**：於全文最後另立 `## 附錄：口白逐字稿`，依時間戳記分段，只修正錯別字，不改寫內容。"},
  /* ---- 科目建議 ---- */
  {id:"svg",tip:"數學圖形會多附一段 SVG 圖檔程式碼；在工作台會直接顯示成圖，可複製 SVG，或下載 SVG／PNG 圖檔放進講義、簡報。",label:"圖形附 SVG 圖檔",text:"- **圖形附 SVG 圖檔**：每個幾何圖形、函數圖或統計圖之後，附上一段可直接顯示的 SVG 程式碼，放在以 `~~~svg` 開頭、`~~~` 結尾的區塊中（用 ~~~ 以免與外層程式碼區塊衝突）。規格：完整的 `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"...\">`、白色背景、黑色線條，標示點名、長度、角度與直角記號，文字使用 sans-serif；不使用外部圖片、字型與 script；比例依題目條件繪製。"},
- {id:"ggb",tip:"數學圖形會多附一段 GeoGebra 指令；之後在工作台按「複製並開啟 GeoGebra」，貼上就能畫出同一張圖。",label:"圖形附 GeoGebra 重建指令",text:"- **圖形附 GeoGebra 重建指令**：每個函數或幾何圖形後，附上可在 GeoGebra 重建該圖的指令。請放在以 `~~~geogebra` 開頭、`~~~` 結尾的區塊中（用 ~~~ 以免與外層程式碼區塊衝突），每行一個指令，使用 GeoGebra 英文指令語法，例如 `A=(0,0)`、`f(x)=x^2-2x`、`Polygon(A,B,C)`、`Text(\"12\",(17,6))`；文字一律用半形雙引號，每行只放一個完整指令，不要加註解、編號、分號或說明文字；座標比例須符合題目條件。"},
+ {id:"ggb",tip:"數學圖形會多附一段 GeoGebra 指令；之後在工作台按「複製並開啟 GeoGebra」，貼上就能畫出同一張圖。",label:"圖形附 GeoGebra 重建指令",text:"- **圖形附 GeoGebra 重建指令**：每個函數或幾何圖形後，附上可在 GeoGebra 重建該圖的指令。請放在以 `~~~geogebra` 開頭、`~~~` 結尾的區塊中（用 ~~~ 以免與外層程式碼區塊衝突），每行一個指令，使用 GeoGebra 英文指令語法，例如 `A=(0,0)`、`f(x)=x^2-2x`、`Polygon(A,B,C)`、`Text(\"12\",(17,6))`；文字一律用半形雙引號，每行只放一個完整指令，不要加註解、編號、分號或說明文字；運算用 `*`、`/`、`^`、`sqrt()`，不要用 ×、÷、²、√ 等符號；物件名稱避開 x、y、z、e、i 等保留字；座標比例須符合題目條件。"},
  {id:"unit",tip:"數值保留原本的單位與有效位數，並在文末列出單位換算。",label:"單位與有效數字檢核",text:"- **單位與有效數字檢核**：所有數值保留原始有效位數與單位，並於文末列出文中出現的單位換算關係。"},
  {id:"era",tip:"年代同時標示西元與民國（或朝代年號），方便跨科對照。",label:"年代西元／民國對照",text:"- **年代西元／民國對照**：所有年代同時標示西元與民國（或朝代年號），方便跨科對照。"},
  {id:"zhuyin",tip:"生難字、破音字在後面加上注音，如「字（ㄗˋ）」。",label:"生難字詞加注音",text:"- **生難字詞加注音**：生難字、破音字請以「字（注音）」格式標注。"},
@@ -1522,6 +1526,7 @@ function setView(v){
   $("benchView").classList.toggle("hidden", v!=="bench");
   $("tabPrompt").classList.toggle("on", v==="prompt");
   $("tabBench").classList.toggle("on", v==="bench");
+  if(window.innerWidth<=960) setTimeout(()=>{ v==="bench" ? $("benchView").scrollIntoView({behavior:"smooth",block:"start"}) : window.scrollTo({top:0,behavior:"smooth"}); },50);
   try{ location.hash = v==="bench" ? "workbench" : ""; }catch(e){}
 }
 
@@ -1566,7 +1571,7 @@ function md2html(src,map){
         html+=`<div class="svgb" contenteditable="false" data-svg="${k}"><div class="svgh"><span>🖼️ SVG 圖形</span><span class="svgacts"><button type="button" class="svgbtn" data-act="copy">📑 複製 SVG</button><button type="button" class="svgbtn" data-act="svg">💾 下載 SVG</button><button type="button" class="svgbtn" data-act="png">🖼️ 下載 PNG</button></span></div>`+
           (url?`<div class="svgview"><img alt="SVG 圖形" src="${url}"></div>`:`<div class="svgview bad">⚠️ 這段 SVG 有誤，無法顯示；可在 D-1 檢查程式碼。</div>`)+`</div>`;
         continue; }
-      if(lang==="geogebra"||lang==="ggb"){ const cmds=buf.map(x=>x.trim()).filter(Boolean); GGB_BLOCKS.push(cmds);
+      if(lang==="geogebra"||lang==="ggb"||lang==="ggbscript"){ const cmds=ggbClean(buf); GGB_BLOCKS.push(cmds);
         html+=`<div class="ggb" contenteditable="false"><div class="ggbh"><span>📐 GeoGebra 重建指令（${cmds.length} 行）</span><a class="ggbbtn" href="${GGB_URL}" target="_blank" rel="noopener" data-ggb="${GGB_BLOCKS.length-1}">複製並開啟 GeoGebra ↗</a></div><pre><code>${esc(cmds.join("\n"))}</code></pre></div>`; }
       else html+="<pre><code>"+esc(buf.join("\n"))+"</code></pre>";
       continue; }
@@ -1637,8 +1642,19 @@ async function saveBlob(name,blob){
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); toast("已下載 "+name);
 }
 function ggbClean(cmds){
-  // 統一引號、去掉註解與編號，只留下可執行的指令
-  return cmds.map(c=>String(c).replace(/[“”„″]/g,'"').replace(/[‘’]/g,"'").replace(/\s*(\/\/|#).*$/,"").replace(/^\s*\d+[.)、]\s+/,"").replace(/[;；]\s*$/,"").trim()).filter(Boolean);
+  // 只改引號外的字元：AI 常用的數學符號、全形標點換成 GeoGebra 認得的寫法
+  const fixOut=t=>t.replace(/[−–—]/g,"-").replace(/×/g,"*").replace(/÷/g,"/").replace(/·/g,"*")
+    .replace(/²/g,"^2").replace(/³/g,"^3").replace(/√\s*\(/g,"sqrt(").replace(/√(\d+(?:\.\d+)?|[A-Za-z]\w*)/g,"sqrt($1)")
+    .replace(/[（]/g,"(").replace(/[）]/g,")").replace(/[，]/g,",").replace(/[＝]/g,"=").replace(/[：]/g,":").replace(/[［]/g,"[").replace(/[］]/g,"]").replace(/[｛]/g,"{").replace(/[｝]/g,"}").replace(/　/g," ")
+    .replace(/≤/g,"<=").replace(/≥/g,">=").replace(/≠/g,"!=");
+  return cmds.map(c=>{
+    let x=String(c).replace(/[“”„″＂]/g,'"').replace(/[‘’]/g,"'").trim();
+    x=x.replace(/^\s*(?:[-*•]\s+|\d+[.)、]\s+)/,"");           // 清單符號、編號
+    if(!x || /^(\/\/|#)/.test(x)) return "";                   // 整行註解
+    const parts=x.split('"'); for(let k=0;k<parts.length;k+=2){ parts[k]=fixOut(parts[k].replace(/\s*(\/\/).*$/,"")); }
+    x=parts.join('"').replace(/[;；。]\s*$/,"").trim();
+    return x;
+  }).filter(Boolean);
 }
 function ggbPayload(cmds){
   cmds=ggbClean(cmds);
@@ -1649,7 +1665,7 @@ function ggbPayload(cmds){
 }
 function copyGgb(cmds,a){
   const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
-  copyAndOpen(a,ggbPayload(cmds),"已複製 "+cmds.length+" 行 GeoGebra 指令！在輸入列按 "+(mac?"⌘":"Ctrl")+"+V 貼上，再按 Enter");
+  copyAndOpen(a,ggbPayload(cmds),"已複製 "+ggbClean(cmds).length+" 行 GeoGebra 指令！在輸入列按 "+(mac?"⌘":"Ctrl")+"+V 貼上，再按 Enter");
 }
 function updateGuide(){
   if(typeof renderMdSplit==="function") renderMdSplit();
@@ -1660,16 +1676,24 @@ function updateGuide(){
   g.className="bguide"+(empty?" e":" f");
   $("bgText").innerHTML = empty
     ? '<b>還沒有內容：</b><span class="nw">① 在 AI 頁面<mark class="k">複製轉譯結果</mark></span> → <span class="nw">② 在下方 <b>D-1</b> 點一下，按 <kbd>⌘V</kbd>／<kbd>Ctrl+V</kbd> <mark class="k">貼上</mark></span> → <span class="nw">③ <b>D-2</b> 立即顯示排版</span>'
-    : '✏️ 左右都能直接修改，另一邊即時更新；在 D-2 選字按 <kbd>⌘B</kbd>／<kbd>Ctrl+B</kbd> 粗體、<kbd>⌘I</kbd>／<kbd>Ctrl+I</kbd> 斜體。<br><span class="nw"><b>D-1</b>：複製原始碼、清空</span>　<span class="nw"><b>D-2</b>：複製文字、複製到 Word</span>　<span class="nw"><b>上方</b>：一鍵修復、下載</span>　<span class="nw"><b>下方</b>：分段傳送</span>';
+    : '<span class="nw">✏️ 左右都能直接修改，另一邊即時更新；</span><span class="nw">在 D-2 選字按 <kbd>⌘B</kbd>／<kbd>Ctrl+B</kbd> 粗體、<kbd>⌘I</kbd>／<kbd>Ctrl+I</kbd> 斜體。</span><br><span class="nw"><b>D-1</b>：複製原始碼、清空</span>　<span class="nw"><b>D-2</b>：複製文字、複製到 Word</span>　<span class="nw"><b>上方</b>：一鍵修復、下載</span>　<span class="nw"><b>下方</b>：分段傳送</span>';
 }
 var SVG_PNG=[];
+/* AI 常把整份回答包在 ```markdown … ``` 裡：自動拆掉外層 */
+function unwrapOuter(t){
+  const m=String(t).match(/^\s*(`{3,}|~{3,})[ \t]*([A-Za-z]*)[ \t]*\n([\s\S]*)\n[ \t]*\1[ \t]*\s*$/);
+  if(!m) return t; const lang=m[2].toLowerCase(), inner=m[3];
+  if(lang==="markdown"||lang==="md"||(lang===""&&/^\s*#{1,6}\s/m.test(inner))) return inner;
+  return t;
+}
 function renderPreview(){
   GGB_BLOCKS=[]; SVG_BLOCKS=[];
   const pv=$("preview");
+  { const u=unwrapOuter(mdBox.value); if(u!==mdBox.value){ mdBox.value=u; setTimeout(()=>toast("已自動去掉外層的 ```markdown 包裝，內容可正常排版"),0); } }
   if(mdBox.value.trim()){ PVMAP=[]; pv.innerHTML=md2html(mdBox.value,PVMAP); pv.contentEditable="true"; snapPV(); }
   else { PVMAP=[]; pv.innerHTML='<p class="ph">在 D-1 貼上 AI 回傳的 Markdown，這裡會即時顯示排版。</p>'; pv.contentEditable="false"; }
   SVG_PNG=[]; SVG_BLOCKS.forEach((code,k)=>{ const c=cleanSvg(code); if(!c) return; const {w}=svgSize(c); svgToPng(code,2).then(r=>{ SVG_PNG[k]={url:r.url,w}; }).catch(()=>{}); });
-  const n=GGB_BLOCKS.reduce((a,b)=>a+b.length,0), gb=$("ggbAll");
+  const n=GGB_BLOCKS.reduce((a,b)=>a+ggbClean(b).length,0), gb=$("ggbAll");
   gb.classList.toggle("hidden",!n); gb.innerHTML="📐 GeoGebra 指令（"+n+" 行）↗";
   updateGuide();
 }
@@ -1677,9 +1701,14 @@ function renderPreview(){
 /* ============ 一鍵修復 ============ */
 function fixMarkdown(src,opts={}){
   let t = src.replace(/\r\n?/g,"\n");
-  const SVGK=[]; t=t.replace(/^[ \t]*(```|~~~)[ \t]*svg[^\n]*\n[\s\S]*?\n[ \t]*\1[ \t]*$/gm,m=>{ SVGK.push(m); return "\u0001SVG"+(SVGK.length-1)+"\u0001"; });
-  // 去掉外層 ```markdown 包裹
-  t = t.replace(/^\s*```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/,"$1");
+  // 去掉外層 ```markdown 包裹（先做，才不會被當成程式碼區塊保護起來）
+  t = unwrapOuter(t);
+  // 保護所有程式碼區塊（SVG、GeoGebra、math、一般程式碼）：修復規則一律不碰區塊內容
+  const SVGK=[]; t=t.replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?\n[ \t]*\1[ \t]*$/gm,m=>{ SVGK.push(m); return "\u0001SVG"+(SVGK.length-1)+"\u0001"; });
+  // 標題 # 後缺空白、編號清單「1.第一」缺空白、粗體內側多空白
+  t = t.replace(/^(#{1,6})(?=[^\s#])/gm,"$1 ");
+  t = t.replace(/^([ \t]*\d{1,3})[.．](?=[\u4e00-\u9fff（(「A-Za-z])/gm,"$1. ");
+  t = t.replace(/^[^\n$]*$/gm,l=>l.replace(/\*\*[ \t]*([^*\n]*?\S)[ \t]*\*\*/g,"**$1**"));
   // 半形底線/反引號底線 → 6 個全形底線
   t = t.replace(/`\s*_{3,}\s*`/g,"＿＿＿＿＿＿").replace(/`\s*＿+\s*`/g,"＿＿＿＿＿＿");
   t = t.replace(/(\S[^\n]*?)(^|[^\w_])_{3,}(?=[^\w_]|$)/gm,(m,a,p)=>a+p+"＿＿＿＿＿＿");
@@ -2078,7 +2107,7 @@ function pv2md(){
     if(c.nodeType===3){ if(c.nodeValue.trim()){ const p=document.createElement("p"); p.textContent=c.nodeValue; c.replaceWith(p); items.push({el:p,md:p.textContent.trim()}); } return; }
     if(c.nodeType!==1) return;
     const b=c.dataset.b;
-    if(b!=null && !used.has(b) && PVMAP[+b]!=null && c.innerHTML===PVSNAP[+b]){ used.add(b); items.push({el:c,md:PVMAP[+b],ob:+b,ix:+b}); return; }
+    if(b!=null && !used.has(b) && PVMAP[+b]!=null && (c.innerHTML===PVSNAP[+b] || c.getAttribute("contenteditable")==="false")){ used.add(b); items.push({el:c,md:PVMAP[+b],ob:+b,ix:+b}); return; }
     const first=b!=null && !used.has(b), m=blk2md(c, first ? PVMAP[+b] : ""); if(b!=null) used.add(b);
     if(m.trim()) items.push({el:c,md:m,ix:first?+b:null}); else c.removeAttribute("data-b");
   });
