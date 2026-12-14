@@ -843,6 +843,27 @@ html[data-theme="dark"]{--fig:#86b991;--fig-soft:#5f8f6926;--fig-ink:#b9dcc0}
 .preview .fd.fd-e{margin-bottom:14px!important;padding-bottom:10px;border-bottom-right-radius:10px}
 .preview .fd-h{color:var(--fig-ink);font-weight:800}
 .preview .fd-h::before{content:"🖼️ ";}
+/* 按鈕下方的用途說明 */
+section>.sechead .sh-btn.two{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 14px;text-align:left;text-decoration:none}
+section>.sechead .sh-btn.two small{font:500 11.5px var(--sans);color:var(--muted);white-space:nowrap}
+section>.sechead .sh-btn.ggball small{color:inherit;opacity:.8}
+.phcap{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-2px 0 8px;padding:7px 10px;border-radius:9px;background:var(--tool-soft);font:500 12px/1.5 var(--sans);color:var(--muted)}
+.phcap b{color:var(--tool-ink);font-weight:700}
+.phcap span{white-space:nowrap}
+@media (max-width:700px){.phcap span{white-space:normal}}
+.pbtn.gdoc{text-decoration:none;background:var(--card);color:#1a5fc4;border-color:#1a73e8aa}
+.pbtn.gdoc:hover{background:#1a73e814}
+html[data-theme="dark"] .pbtn.gdoc{color:#8ab4f8;border-color:#8ab4f899}
+#benchView .panehead{flex-wrap:wrap;row-gap:6px}
+#benchView .panehead>span:first-child{flex:1 0 100%;overflow:visible}
+#benchView .ph-acts{flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;margin-left:0}
+#benchView .ph-acts .pfold{margin-left:auto}
+.phcap{margin:-4px 18px 10px}
+.phcap span{white-space:normal}
+section>.sechead .sh-acts{flex:1 1 auto;justify-content:flex-end}
+#benchView>.sechead .sh-acts{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}
+#benchView>.sechead .sh-btn.two{width:100%;box-sizing:border-box}
+section>.sechead .sh-btn.two small{white-space:normal}
 </style>
 </head>
 <body>
@@ -961,9 +982,9 @@ html[data-theme="dark"]{--fig:#86b991;--fig-soft:#5f8f6926;--fig-ink:#b9dcc0}
         <span class="sh-n">D</span>
         <div class="sh-t"><b>檢查與編修轉譯結果</b><small>貼上 AI 回傳的 Markdown，即時排版；可修復、編修、複製到 Word</small></div>
         <span class="sh-acts">
-          <button class="sh-btn" id="fixMd">✨ 一鍵修復斷行與公式</button>
-          <a class="sh-btn ggball hidden" id="ggbAll" href="https://www.geogebra.org/classic" target="_blank" rel="noopener">📐 GeoGebra</a>
-          <button class="sh-btn" id="dlMd">💾 下載（.md）</button>
+          <button class="sh-btn two" id="fixMd"><span>✨ 一鍵修復斷行與公式</span><small>整理斷行、標題與公式</small></button>
+          <a class="sh-btn two ggball hidden" id="ggbAll" href="https://www.geogebra.org/classic" data-two="1" target="_blank" rel="noopener">📐 GeoGebra</a>
+          <button class="sh-btn two" id="dlMd"><span>💾 下載（.md）</span><small>存檔，之後可貼回來修改</small></button>
         </span>
       </div>
       <div class="bguide" id="benchGuide">
@@ -973,10 +994,12 @@ html[data-theme="dark"]{--fig:#86b991;--fig-soft:#5f8f6926;--fig-ink:#b9dcc0}
       <div class="panes" id="panes">
         <div class="pane" id="pane1">
           <div class="panehead"><span><span class="blk sm">D-1</span>📝 原始碼</span><span class="ph-acts"><button type="button" class="pbtn" id="copySrc">📑 複製原始碼</button><button type="button" class="clrbtn" id="clearMd">🧹 清空內容</button><button type="button" class="pfold" data-p="1" aria-expanded="true" title="收合 D-1">▾</button></span></div>
+          <div class="phcap"><span><b>📑 複製原始碼</b>：保留 #、** 等符號，貼到其他 AI、HackMD、Notion</span><span><b>🧹 清空內容</b>：貼上新的轉譯結果前，先清掉舊內容</span></div>
           <textarea id="md" spellcheck="false" placeholder="在 AI 頁面複製轉譯結果後，點這裡按 ⌘V／Ctrl+V 貼上。&#10;貼上的內容會暫存在這台電腦的瀏覽器，下次打開還在。"></textarea>
         </div>
         <div class="pane" id="pane2">
-          <div class="panehead"><span><span class="blk sm">D-2</span>👁️ 排版預覽</span><span class="ph-acts"><button type="button" class="pbtn" id="copyPlain">📄 複製文字</button><button type="button" class="pbtn word" id="copyWord">📝 複製到 Word</button><button type="button" class="pfold" data-p="2" aria-expanded="true" title="收合 D-2">▾</button></span></div>
+          <div class="panehead"><span><span class="blk sm">D-2</span>👁️ 排版預覽</span><span class="ph-acts"><button type="button" class="pbtn" id="copyPlain">📄 複製文字</button><button type="button" class="pbtn word" id="copyWord">📝 複製到 Word</button><a class="pbtn gdoc" id="openGdoc" href="https://docs.new" target="_blank" rel="noopener">📘 Google 文件</a><button type="button" class="pfold" data-p="2" aria-expanded="true" title="收合 D-2">▾</button></span></div>
+          <div class="phcap"><span><b>📄 複製文字</b>：去掉符號的純文字，貼到 LINE、Email</span><span><b>📝 複製到 Word</b>：保留標題、粗體、表格，數學式轉成看得懂的符號</span><span><b>📘 Google 文件</b>：自動複製並開新文件，按 ⌘V／Ctrl+V 就貼上</span></div>
           <div class="preview" id="preview"></div>
         </div>
       </div>
@@ -1004,7 +1027,7 @@ html[data-theme="dark"]{--fig:#86b991;--fig-soft:#5f8f6926;--fig-ink:#b9dcc0}
     <li><span class="hk">區塊 C</span><span class="ht"><b>檢視完整 Prompt</b>（選用）：檢查要送給 AI 的內容與字數，也能複製或下載。</span></li>
     <li><span class="hk hd">區塊 D</span><span class="ht"><b>檢查與編修轉譯結果</b>（工作台，選用）：打開是空白的，把 AI 回傳的內容貼到 <b>D-1</b>，<b>D-2</b> 即時排版；內容會暫存在這台電腦。
       <span class="hsub">✏️ <b>左右都能改</b>：任一邊修改，另一邊即時更新；D-2 選字按 ⌘B／Ctrl+B 粗體。按 <b>▾</b> 可收合其中一邊，另一邊變全寬。</span>
-      <span class="hsub">✨ <b>上方</b>：一鍵修復斷行、標題與公式，下載 .md。AI 把整份回答包在 ```markdown 裡時，貼上會自動拆掉外層。 📝 <b>D-2</b>：複製到 Word（數學式自動轉成 ∠、△、°、² 等符號）、複製文字。</span>
+      <span class="hsub">✨ <b>上方</b>：一鍵修復斷行、標題與公式，下載 .md。AI 把整份回答包在 ```markdown 裡時，貼上會自動拆掉外層。 📝 <b>D-2</b>：複製到 Word（數學式自動轉成 ∠、△、°、² 等符號）、複製文字；<b>📘 Google 文件</b>會先複製好內容，在新文件按 ⌘V／Ctrl+V 就貼上。</span>
       <span class="hsub">📊 <b>統計列</b>：顯示字元、標題、表格、公式等數量與 token 估算。 ✂️ <b>分段傳送</b>：太長時自動切段，可複製成純文字或下載 .md／.txt。</span>
       <span class="hsub">⬇️ 右下角 <b>✂️⬇</b> 一鍵跳到分段傳送、<b>⬆</b> 回頂端。 🖼️ <b>SVG 圖形</b>可下載 SVG／PNG。</span>
       <span class="hsub">📐 <b>數學圖形</b>：在 D-2 點<b>「複製並開啟 GeoGebra」</b>，到 GeoGebra 左側的<b>輸入列</b>按 ⌘V／Ctrl+V 貼上，<b>再按 Enter</b> 就會畫出圖形；有多張圖時，上方的 <b>📐 GeoGebra 指令</b> 可一次複製全部。全形符號、×、²、√ 等會自動換成 GeoGebra 認得的寫法。<span class="hlinks">📖 GeoGebra 官方說明（英文）：<a href="https://geogebra.github.io/docs/manual/en/Input_Bar" target="_blank" rel="noopener">輸入列怎麼用 ↗</a><a href="https://geogebra.github.io/docs/manual/en/Commands" target="_blank" rel="noopener">所有指令一覽 ↗</a></span></span></span></li>
@@ -1685,7 +1708,7 @@ function updateGuide(){
   g.className="bguide"+(empty?" e":" f");
   $("bgText").innerHTML = empty
     ? '<b>還沒有內容：</b><span class="nw">① 在 AI 頁面<mark class="k">複製轉譯結果</mark></span> → <span class="nw">② 在下方 <b>D-1</b> 點一下，按 <kbd>⌘V</kbd>／<kbd>Ctrl+V</kbd> <mark class="k">貼上</mark></span> → <span class="nw">③ <b>D-2</b> 立即顯示排版</span>'
-    : '<span class="nw">✏️ 左右都能直接修改，另一邊即時更新；</span><span class="nw">在 D-2 選字按 <kbd>⌘B</kbd>／<kbd>Ctrl+B</kbd> 粗體、<kbd>⌘I</kbd>／<kbd>Ctrl+I</kbd> 斜體。</span><br><span class="nw"><b>D-1</b>：複製原始碼、清空</span>　<span class="nw"><b>D-2</b>：複製文字、複製到 Word</span>　<span class="nw"><b>上方</b>：一鍵修復、下載</span>　<span class="nw"><b>下方</b>：分段傳送</span>';
+    : '<span class="nw">✏️ 左右都能直接修改，另一邊即時更新；</span><span class="nw">在 D-2 選字按 <kbd>⌘B</kbd>／<kbd>Ctrl+B</kbd> 粗體、<kbd>⌘I</kbd>／<kbd>Ctrl+I</kbd> 斜體。</span><br><span class="nw">每個按鈕的用途寫在按鈕下方；</span><span class="nw">內容很長時，最下方有 <b>✂️ 分段傳送</b>。</span>';
 }
 var SVG_PNG=[];
 /* AI 常把整份回答包在 ```markdown … ``` 裡：自動拆掉外層 */
@@ -1719,7 +1742,7 @@ function renderPreview(){
   else { PVMAP=[]; pv.innerHTML='<p class="ph">在 D-1 貼上 AI 回傳的 Markdown，這裡會即時顯示排版。</p>'; pv.contentEditable="false"; }
   SVG_PNG=[]; SVG_BLOCKS.forEach((code,k)=>{ const c=cleanSvg(code); if(!c) return; const {w}=svgSize(c); svgToPng(code,2).then(r=>{ SVG_PNG[k]={url:r.url,w}; }).catch(()=>{}); });
   const n=GGB_BLOCKS.reduce((a,b)=>a+ggbClean(b).length,0), gb=$("ggbAll");
-  gb.classList.toggle("hidden",!n); gb.innerHTML="📐 GeoGebra 指令（"+n+" 行）↗";
+  gb.classList.toggle("hidden",!n); gb.innerHTML="<span>📐 GeoGebra 指令（"+n+" 行）↗</span><small>複製全部指令，到 GeoGebra 貼上</small>";
   updateGuide();
 }
 
@@ -2295,6 +2318,16 @@ async function copyRich(html,text,msg){
   let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} sel.removeAllRanges(); box.remove();
   toast(ok?msg:"複製失敗，請在預覽中全選（⌘A／Ctrl+A）後手動複製");
 }
+$("openGdoc").addEventListener("click",e=>{
+  const a=e.currentTarget;
+  if(!mdBox.value.trim()){ e.preventDefault(); return toast("目前沒有內容可複製，請先在 D-1 貼上轉譯結果"); }
+  const html=wordHTML(), text=plainText(); let ok=false;
+  const h=ev=>{ ev.clipboardData.setData("text/html",html); ev.clipboardData.setData("text/plain",text); ev.preventDefault(); ok=true; };
+  document.addEventListener("copy",h); try{ document.execCommand("copy"); }catch(_){} document.removeEventListener("copy",h);
+  if(!ok){ try{ navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]).catch(()=>{}); }catch(_){ } }
+  a.target="vlm_gdoc_"+Date.now();
+  toast("已複製！在新開的 Google 文件中按 ⌘V／Ctrl+V 貼上（需先登入 Google 帳號）");
+});
 $("copyWord").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可複製"); copyRich(wordHTML(),plainText(),"已複製！到 Word 按 ⌘V／Ctrl+V 貼上，會保留標題、粗體與表格"); };
 $("copyPlain").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可複製"); copyText(plainText(),"已複製純文字（不含 Markdown 符號）！"); };
 $("copySrc").onclick=()=>{ if(!mdBox.value.trim()) return toast("目前沒有內容可複製"); copyText(mdBox.value,"已複製 Markdown 原始碼！"); };
