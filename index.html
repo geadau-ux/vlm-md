@@ -2,6 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
+<meta name="app-version" content="2026-12-19 19:39">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>(function(){var t;try{t=localStorage.getItem("vlm-theme")}catch(e){}if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <title>VLM魔法棒｜Prompt 與 Markdown 工作台</title>
@@ -955,6 +956,37 @@ html[data-udlbg="g"]:not([data-theme="dark"]){--bg:#d9ecdc;--card:#f2f9f3;--fiel
 .whyfoot{padding:9px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
 @media (max-width:700px){.why-i{margin-left:4px}.whywrap{padding:8px}.whyhead small{display:none}}
 .why-tap{display:none}@media (max-width:700px){.why-esc{display:none}.why-tap{display:inline}}
+/* 版本號與更新提醒 */
+.verline{display:block;margin-top:6px;font-size:12.5px}
+.verbtn{all:unset;cursor:pointer;color:var(--muted);border-bottom:1px dashed transparent;padding:2px 4px;border-radius:6px}
+.verbtn:hover{color:var(--ink);border-bottom-color:var(--muted)}
+.verbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verbtn.checking{opacity:.6;cursor:progress}
+.vno{white-space:nowrap;font-variant-numeric:tabular-nums}
+.updbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:100;width:min(760px,calc(100vw - 20px));animation:updIn .25s ease-out}
+.updbar[hidden]{display:none}
+@keyframes updIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+.upd-in{display:flex;align-items:center;gap:12px 14px;padding:12px 14px 12px 16px;border-radius:14px;background:var(--card);color:var(--ink);border:1.5px solid var(--accent);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.upd-ic{font-size:22px;flex:none}
+.upd-tx{flex:1;min-width:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.upd-tx b{display:block;color:var(--ink);font-size:14.5px}
+.upd-tx>span{display:block}
+.upd-tx>.upd-busy[hidden]{display:none}
+.upd-busy{margin-top:4px;color:#a3561b;font-weight:700}
+html[data-theme="dark"] .upd-busy{color:#f0b27a}
+.upd-act{display:flex;gap:8px;flex:none}
+.upd-act button{height:38px;padding:0 16px;border-radius:10px;font:700 14px var(--sans);cursor:pointer;white-space:nowrap}
+.upd-go{background:var(--accent);color:#fff;border:1.5px solid var(--accent)}
+.upd-go:hover{filter:brightness(1.07)}
+.upd-later{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.upd-later:hover{border-color:var(--accent)}
+@media (max-width:640px){
+  .upd-in{flex-wrap:wrap;padding:12px}
+  .upd-ic{align-self:flex-start}
+  .upd-tx{flex:1 1 calc(100% - 50px)}
+  .upd-act{flex:1 1 100%}
+  .upd-act button{flex:1;height:42px}
+}
 </style>
 </head>
 <body>
@@ -1105,7 +1137,7 @@ html[data-udlbg="g"]:not([data-theme="dark"]){--bg:#d9ecdc;--card:#f2f9f3;--fiel
   </main>
 </div>
 
-<footer><div><span class="nl">© 優履工作室 X 滔滔學教育學社 研發設計</span><span class="sep">｜</span><span class="nl">使用請註明出處、請勿商用</span><button type="button" class="pglink" id="pgOpen" title="開啟 HTML 魔法試板">🧪 HTML 魔法試板</button></div></footer>
+<footer><div><span class="nl">© 優履工作室 X 滔滔學教育學社 研發設計</span><span class="sep">｜</span><span class="nl">使用請註明出處、請勿商用</span><button type="button" class="pglink" id="pgOpen" title="開啟 HTML 魔法試板">🧪 HTML 魔法試板</button><span class="verline"><button type="button" class="verbtn" id="verBtn" title="點一下檢查是否有新版本">版本 <span class="vno" id="verNo"></span></button></span></div></footer>
 
 <div class="hint" id="help" role="dialog" aria-label="使用提示">
   <div class="hhead"><b>💡 使用提示</b><button class="mclose" id="helpClose" aria-label="關閉">✕</button></div>
@@ -1165,6 +1197,14 @@ html[data-udlbg="g"]:not([data-theme="dark"]){--bg:#d9ecdc;--card:#f2f9f3;--fiel
   <div class="smphead"><div><b id="smpTitle">轉譯範例</b><small>這是示範 AI 轉譯完成後的樣子；實際使用時，請把你自己的結果貼到工作台檢查。</small></div><button class="zoomclose" id="smpClose" aria-label="關閉">✕</button></div>
   <div class="smpbody preview" id="smpBody"></div>
 </div></div>
+<div class="updbar" id="updBar" role="alert" hidden>
+  <div class="upd-in">
+    <span class="upd-ic" aria-hidden="true">🔄</span>
+    <div class="upd-tx"><b>網站已更新到新版本（<span class="vno" id="updNew"></span>）</b><span>你看到的是舊版（<span class="vno" id="updOld"></span>）。你在工作台貼上的內容會自動保留。</span>
+      <span class="upd-busy" id="updBusy" hidden>⏳ 目前還有內容在處理（例如下載或轉成圖片），請等它完成再按「立即更新」。</span></div>
+    <div class="upd-act"><button type="button" class="upd-go" id="updGo">立即更新</button><button type="button" class="upd-later" id="updLater">稍後</button></div>
+  </div>
+</div>
 <div class="whywrap" id="whyWrap" role="dialog" aria-modal="true" aria-label="圖解：上下文愈長，真正思考愈少" hidden>
   <div class="whybox">
     <div class="whyhead"><b>為什麼要「高保真、低 Token」？</b><small>對話愈長，AI 愈多算力花在重讀舊內容，準確度也跟著下降；先把資料轉成精簡的結構化文字，AI 才讀得準、讀得省。</small>
@@ -1792,15 +1832,18 @@ function svgURL(code){ const c=cleanSvg(code); return c ? "data:image/svg+xml;ch
 function svgSize(c){ const r=new DOMParser().parseFromString(c,"image/svg+xml").documentElement, vb=(r.getAttribute("viewBox")||"").split(/[\s,]+/).map(Number);
   let w=parseFloat(r.getAttribute("width"))||vb[2]||600, h=parseFloat(r.getAttribute("height"))||vb[3]||400; return {w,h}; }
 function svgToPng(code,scale){
+  window.vlmBusy=(window.vlmBusy||0)+1;
   return new Promise((res,rej)=>{ const c=cleanSvg(code); if(!c) return rej("bad");
     const {w,h}=svgSize(c), k=scale||Math.max(2,Math.ceil(1600/Math.max(w,h))), im=new Image();
     im.onload=()=>{ const cv=document.createElement("canvas"); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
       const x=cv.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im,0,0,cv.width,cv.height);
       cv.toBlob(b=>b?res({blob:b,url:cv.toDataURL("image/png")}):rej("png"),"image/png"); };
-    im.onerror=()=>rej("img"); im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c); });
+    im.onerror=()=>rej("img"); im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c); })
+    .finally(()=>{ window.vlmBusy=Math.max(0,(window.vlmBusy||1)-1); });
 }
 async function saveBlob(name,blob){
-  const r=await window.vlmSave(name,blob); if(r==="saved"){ toast("已下載 "+name); return; } if(r==="declined"){ toast("已取消下載"); return; }
+  window.vlmBusy=(window.vlmBusy||0)+1; let r;
+  try{ r=await window.vlmSave(name,blob); } finally { window.vlmBusy=Math.max(0,(window.vlmBusy||1)-1); } if(r==="saved"){ toast("已下載 "+name); return; } if(r==="declined"){ toast("已取消下載"); return; }
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); toast("已下載 "+name);
 }
 function ggbClean(cmds){
@@ -2551,6 +2594,60 @@ $("chips").addEventListener("mouseover",e=>{
 $("chips").addEventListener("mouseout",e=>{ if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest(".chip")) ctip.classList.remove("show"); });
 $("chips").addEventListener("click",()=>setTimeout(()=>{ const h=$("chips").querySelector(".chip:hover"); if(h) h.dispatchEvent(new MouseEvent("mouseover",{bubbles:true})); },30));
 
+
+/* ===== 版本號與自動更新提醒 ===== */
+(function(){
+  const meta=document.querySelector('meta[name="app-version"]');
+  const CUR=(meta&&meta.content||"").trim();
+  const verNo=$("verNo"), verBtn=$("verBtn"), bar=$("updBar");
+  verNo.textContent=CUR;
+  const LOCAL=location.protocol==="file:";
+  const DKEY="vlm-upd-later";
+  let lastCheck=0, checking=false, shownVer="";
+  const base=()=>{ const u=new URL(location.href); u.searchParams.delete("_check"); u.searchParams.delete("v"); u.hash=""; return u; };
+  async function fetchVer(){
+    const u=base(); u.searchParams.set("_check",Date.now());
+    const r=await fetch(u.toString(),{cache:"no-store"});
+    if(!r.ok) throw new Error("http "+r.status);
+    const t=await r.text();
+    const m=t.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i) || t.match(/<meta\s+content=["']([^"']+)["']\s+name=["']app-version["']/i);
+    if(!m) throw new Error("no version");
+    return m[1].trim();
+  }
+  function refreshBusy(){ $("updBusy").hidden=!(window.vlmBusy>0); }
+  let busyTimer=null;
+  function showBar(nv){
+    shownVer=nv; $("updNew").textContent=nv; $("updOld").textContent=CUR; refreshBusy();
+    bar.hidden=false; clearInterval(busyTimer); busyTimer=setInterval(refreshBusy,800);
+  }
+  function hideBar(){ bar.hidden=true; clearInterval(busyTimer); }
+  async function check(manual){
+    if(LOCAL){ if(manual) toast("在本機直接開啟檔案，不檢查更新（版本 "+CUR+"）"); return; }
+    if(checking) return; checking=true; lastCheck=Date.now();
+    if(manual) verBtn.classList.add("checking");
+    try{
+      const nv=await fetchVer();
+      if(nv>CUR){
+        let later=""; try{ later=localStorage.getItem(DKEY)||""; }catch(e){}
+        if(manual || later!==nv) showBar(nv);
+      } else if(manual) toast("已是最新版本（"+CUR+"）");
+    }catch(e){ if(manual) toast("暫時無法檢查更新，請稍後再試"); }
+    finally{ checking=false; verBtn.classList.remove("checking"); }
+  }
+  $("updGo").onclick=()=>{
+    if(window.vlmBusy>0){ refreshBusy(); toast("還有內容在處理，請等它完成再更新"); return; }
+    try{ if(typeof mdBox!=="undefined") localStorage.setItem("vlm-md-draft",mdBox.value); }catch(e){}
+    const u=base(); u.searchParams.set("v",shownVer); u.hash=location.hash; location.replace(u.toString());
+  };
+  $("updLater").onclick=()=>{ try{ localStorage.setItem(DKEY,shownVer); }catch(e){} hideBar(); };
+  verBtn.onclick=()=>check(true);
+  if(!LOCAL){
+    setTimeout(()=>check(false),3000);
+    setInterval(()=>{ if(!document.hidden) check(false); },10*60*1000);
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden && Date.now()-lastCheck>30000) check(false); });
+  }
+  window.vlmCheckUpdate=check;
+})();
 /* 副標題圖解 */
 (function(){
   const w=$("whyWrap"), box=$("whyImgBox"), btn=$("whyBtn");
