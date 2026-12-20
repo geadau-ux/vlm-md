@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="2026-12-19 19:39">
+<meta name="app-version" content="2026-12-20 20:52">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>(function(){var t;try{t=localStorage.getItem("vlm-theme")}catch(e){}if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <title>VLM魔法棒｜Prompt 與 Markdown 工作台</title>
@@ -987,6 +987,12 @@ html[data-theme="dark"] .upd-busy{color:#f0b27a}
   .upd-act{flex:1 1 100%}
   .upd-act button{flex:1;height:42px}
 }
+.ttlrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px}
+.verpill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 11.5px var(--sans);white-space:nowrap;transform:translateY(2px)}
+.verpill:hover{color:var(--ink);border-color:var(--accent)}
+.verpill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verpill.checking{opacity:.6;cursor:progress}
+@media (max-width:640px){.ttlrow{gap:2px 14px}.verpill{height:20px;padding:0 7px;font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -1003,7 +1009,7 @@ html[data-theme="dark"] .upd-busy{color:#f0b27a}
         <span class="spark s2"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0 14.2 9.8 24 12 14.2 14.2 12 24 9.8 14.2 0 12 9.8 9.8z"/></svg></span>
         <span class="spark s3"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0 14.2 9.8 24 12 14.2 14.2 12 24 9.8 14.2 0 12 9.8 9.8z"/></svg></span>
       </a>
-      <div><h1 class="ttl"><span class="t-vlm">VLM</span><span class="t-wand">魔法棒</span><span class="t-spark" aria-hidden="true">✦</span></h1><p><button type="button" class="whybtn" id="whyBtn" aria-haspopup="dialog" title="看圖解：為什麼要用結構化轉譯、節省 Token？">高保真、低 Token 消耗的結構化知識與題庫轉譯系統<span class="why-i" aria-hidden="true">🔍 看圖解</span></button></p></div>
+      <div><div class="ttlrow"><h1 class="ttl"><span class="t-vlm">VLM</span><span class="t-wand">魔法棒</span><span class="t-spark" aria-hidden="true">✦</span></h1><button type="button" class="verpill" id="verTop" title="點一下檢查是否有新版本">版本 <span class="vno" id="verNoTop"></span></button></div><p><button type="button" class="whybtn" id="whyBtn" aria-haspopup="dialog" title="看圖解：為什麼要用結構化轉譯、節省 Token？">高保真、低 Token 消耗的結構化知識與題庫轉譯系統<span class="why-i" aria-hidden="true">🔍 看圖解</span></button></p></div>
     </div>
     <div class="hright">
     <div class="steps" role="tablist">
@@ -2600,7 +2606,7 @@ $("chips").addEventListener("click",()=>setTimeout(()=>{ const h=$("chips").quer
   const meta=document.querySelector('meta[name="app-version"]');
   const CUR=(meta&&meta.content||"").trim();
   const verNo=$("verNo"), verBtn=$("verBtn"), bar=$("updBar");
-  verNo.textContent=CUR;
+  verNo.textContent=CUR; $("verNoTop").textContent=CUR;
   const LOCAL=location.protocol==="file:";
   const DKEY="vlm-upd-later";
   let lastCheck=0, checking=false, shownVer="";
@@ -2624,7 +2630,7 @@ $("chips").addEventListener("click",()=>setTimeout(()=>{ const h=$("chips").quer
   async function check(manual){
     if(LOCAL){ if(manual) toast("在本機直接開啟檔案，不檢查更新（版本 "+CUR+"）"); return; }
     if(checking) return; checking=true; lastCheck=Date.now();
-    if(manual) verBtn.classList.add("checking");
+    if(manual){ verBtn.classList.add("checking"); $("verTop").classList.add("checking"); }
     try{
       const nv=await fetchVer();
       if(nv>CUR){
@@ -2632,7 +2638,7 @@ $("chips").addEventListener("click",()=>setTimeout(()=>{ const h=$("chips").quer
         if(manual || later!==nv) showBar(nv);
       } else if(manual) toast("已是最新版本（"+CUR+"）");
     }catch(e){ if(manual) toast("暫時無法檢查更新，請稍後再試"); }
-    finally{ checking=false; verBtn.classList.remove("checking"); }
+    finally{ checking=false; verBtn.classList.remove("checking"); $("verTop").classList.remove("checking"); }
   }
   $("updGo").onclick=()=>{
     if(window.vlmBusy>0){ refreshBusy(); toast("還有內容在處理，請等它完成再更新"); return; }
@@ -2640,7 +2646,7 @@ $("chips").addEventListener("click",()=>setTimeout(()=>{ const h=$("chips").quer
     const u=base(); u.searchParams.set("v",shownVer); u.hash=location.hash; location.replace(u.toString());
   };
   $("updLater").onclick=()=>{ try{ localStorage.setItem(DKEY,shownVer); }catch(e){} hideBar(); };
-  verBtn.onclick=()=>check(true);
+  verBtn.onclick=()=>check(true); $("verTop").onclick=()=>check(true);
   if(!LOCAL){
     setTimeout(()=>check(false),3000);
     setInterval(()=>{ if(!document.hidden) check(false); },10*60*1000);
