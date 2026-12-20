@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="2026-12-20 21:02">
+<meta name="app-version" content="2026-12-20 21:09">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>(function(){var t;try{t=localStorage.getItem("vlm-theme")}catch(e){}if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <title>VLM魔法棒｜Prompt 與 Markdown 工作台</title>
@@ -1319,8 +1319,8 @@ const EXTRAS = [
 const COMMON = ["page","gloss","quiz","tw","plain","summary","table","imgdesc","mindmap","pii","noguess","qans"];
 const DOMAIN_CHIPS = {teach:["gloss","quiz","myth"],exam:["score","point"],assess:["code","gap"],admin:["todo","tldr"],web:["gloss","links"],video:["script"],emo:["emoarc","emoword","sel","care"]};
 const SUBJECT_CHIPS = {
- teach:[["ggb","svg"],["unit"],["era"],["zhuyin"],["trans"],["pron"],["artinfo"],["safety"],["codecmt"],["views"],["zhuyin"]],
- exam:[["ggb","svg"],["unit"],["cite"],["listen"],["era"],["srcmap"],["zhuyin"]],
+ teach:[["ggb"],["unit"],["era"],["zhuyin"],["trans"],["pron"],["artinfo"],["safety"],["codecmt"],["views"],["zhuyin"]],
+ exam:[["ggb"],["unit"],["cite"],["listen"],["era"],["srcmap"],["zhuyin"]],
  assess:[["diff"],["score"],["stu"],["blank"],["diff"]],
  admin:[["date"],["kpi"],["date"],["sum"],["date"]],
  web:[["script"],["quiz","verify"],["quiz"],["quiz"],["amend"]],
@@ -1330,7 +1330,8 @@ const SUBJECT_CHIPS = {
 const XID = Object.fromEntries(EXTRAS.map(e=>[e.id,e]));
 function chipsFor(di,si){
   const d=DOMAINS[di], sub=(SUBJECT_CHIPS[d.id]||[])[si]||[];
-  const sug=[...new Set([...(DOMAIN_CHIPS[d.id]||[]),...sub])].filter(id=>!COMMON.includes(id));
+  const inc=(d.subs[si]&&d.subs[si].inc)||[];
+  const sug=[...new Set([...(DOMAIN_CHIPS[d.id]||[]),...sub])].filter(id=>!COMMON.includes(id)&&!inc.includes(id));
   return {common:COMMON, suggest:sug};
 }
 
@@ -1497,7 +1498,7 @@ const SAMPLE_SUB = {"emo-1": "# 活動剪影｜校慶大隊接力 [圖1]～[圖2
 const T = (t,b)=>({t,b});
 const DOMAINS = [
 {id:"teach",blurb:"把簡報、教案、講義、課文轉成結構化知識庫，依各學科本質保留公式、圖表、構造圖與術語。",icon:"📚",name:"學科教學",full:"學科教學素材",base:"teach",sample:"teach",color:["#5b7f6c","#e3ece6","#3f5c4d"],subs:[
- {n:"數學",d:"注重坐標幾何條件、極值漸近線、代數證明、向量輔助線與標準 LaTeX 公式",s:T("數學學科本質圖表與符號解構規範",
+ {n:"數學",inc:["svg"],d:"注重坐標幾何條件、極值漸近線、代數證明、向量輔助線與標準 LaTeX 公式、圖形附 SVG 圖檔",s:T("數學學科本質圖表與符號解構規範",
 "- **公式與代數符號**：所有公式、方程式、幾何符號一律使用標準 LaTeX（行內使用 `$f(x) = ax^2 + bx + c$`，獨立行使用 `$$\\int_{a}^{b} f(x)dx$$`）。\n- **坐標幾何與函數圖形**：\n> **【函數／幾何圖形解構】**\n> - **定義域與坐標系**：X 軸、Y 軸範圍，原點與漸近線。\n> - **幾何條件與特徵點**：頂點、交點、切點、法線、已知線段長度與角度。\n> - **圖形走勢與凹凸性**：單調區間、極大/極小值點、反曲點。\n> - **輔助線與幾何標記**：題目繪製的輔助線、虛線、垂直符號、陰影封閉面積。\n- **題目與證明無損**：題幹條件、已知假設、證明步驟（Given / Prove / Steps）完整保留，勿跳步。")},
  {n:"自然科學（物／化／生／地）",d:"實驗裝置與步驟、化學反應式、生物構造圖、數據圖表與 SI 單位精準轉寫",s:T("自然科學實驗與圖表解構規範",
 "- **科學式與單位**：化學反應式使用 `→`、`⇌` 並標示狀態（s/l/g/aq）與係數；物理量一律附 SI 單位與有效位數。\n- **實驗裝置與步驟**：\n> **【實驗裝置圖解構】**\n> - **器材與連接方式**：所有器材名稱、相對位置與管線／電路連接順序。\n> - **操縱／控制／應變變因**：明確區分三類變因。\n> - **觀察現象與數據**：顏色、沉澱、氣泡、讀數變化逐項列出。\n- **構造圖與示意圖**：生物構造、地層剖面、天體運行圖請以「部位名稱 → 功能／特徵」條列對照。\n- **數據圖表**：折線圖、長條圖請轉為完整 Markdown 表格，並註明趨勢與結論。")},
@@ -1521,7 +1522,7 @@ const DOMAINS = [
 "- **主題統整架構**：主題名稱、單元活動、對應的生活課程核心素養一覽。\n- **圖像與插畫描述**：低年級教材以圖為主，請詳細描述每張插圖中的人物、動作、場景與情緒。\n- **注音輔助**：課本中標注音的文字請保留國字（注音）格式。\n- **探索與操作步驟**：觀察、體驗、創作活動依步驟編號，並保留學生記錄欄位。")}
 ]},
 {id:"exam",blurb:"把考卷與題本轉成跨平台題庫，小題與作答底線同行不斷行，圖表數據精準提取。",icon:"📝",name:"學科考題",full:"學科考題與試卷",base:"exam",sample:"exam",color:["#4f6d8f","#e2e9f2","#344d69"],subs:[
- {n:"數學考題",d:"適用於單選/多選/選填/混合計算題，確保小題與底線單位同行不斷行，坐標與幾何圖形數據 100% 精準提取",s:T("數學科考題之 VLM 圖表與數值極致精準解構規範",
+ {n:"數學考題",inc:["svg"],d:"適用於單選/多選/選填/混合計算題，確保小題與底線單位同行不斷行，坐標與幾何圖形數據 100% 精準提取，圖形附 SVG 圖檔",s:T("數學科考題之 VLM 圖表與數值極致精準解構規範",
 "- **各類題型（選擇、填充、計算證明）之單行直觀排版**：\n  - 題幹下的每一個小題（如 `(1)`、`(2)`）與每一個選項（`(A)`、`(B)`、`(C)`、`(D)`）皆各自獨立成行。\n  - 小題內的「問題敘述 ＋ 全形底線 `＿＿＿＿＿＿` ＋ 單位（如 公分、平方單位、度）」必須緊密寫在同一行。\n  - 行內的次方、下標與幾何符號（如 `x²`、`aₙ`、`△ABC`、`∠A = 90°`、`⊥`、`∥`）請優先使用 Unicode 符號，避免行內 `$ ... $` 導致句子斷裂。\n- **【極重要】函數圖形、統計圖表與幾何圖形之 VLM 精準度要求**：\n  - **坐標軸與刻度零誤差**：必須精確讀取並標明 **橫軸（X 軸）** 與 **縱軸（Y 軸）** 的變數名稱、單位、原點位置、刻度間距與數值範圍。\n  - **數據點與關鍵坐標 100% 準確**：圖表上的每一個標示點、交點、頂點、極值點、轉折點、漸近線方程式與坐標數字（如 `(x₁, y₁)`），必須逐一精準核對並轉寫，**絕對不可概略描述或遺漏任何一個數字**。\n  - **統計圖表轉譯**：直方圖、折線圖、盒鬚圖、散布圖或列聯表中的所有數值，請轉為完整的 **Markdown 數據表格**，確保每個橫軸區間對應的縱軸數值完全正確。\n  - **幾何圖形條件解構**：\n    `【附圖解構：幾何與坐標條件】`\n    `• 圖形結構與頂點：所有頂點代號、相連關係、內接/外接或對稱關係。`\n    `• 精確數值標註：圖上標示的所有邊長數字、角度度數、半徑、弧長、比例關係與直角/等長記號。`\n    `• 陰影與輔助線：題目所求之塗色/陰影區域邊界，以及虛線輔助線位置。`")},
  {n:"自然科學考題（物／化／生／地）",d:"實驗裝置圖、反應式與單位同行不斷行，圖表數據與題組情境完整保留",s:T("自然科考題之實驗圖與數據精準解構規範",
 "- **題組情境完整保留**：閱讀題組的前導文字、實驗說明須完整轉寫於題組開頭，再依序列出小題。\n- **反應式與單位同行**：化學式下標與離子電荷使用 Unicode（如 `H₂O`、`SO₄²⁻`、`Fe³⁺`），數值與單位（如 `9.8 m/s²`、`25 °C`）緊密同行。\n- **【極重要】實驗裝置與數據圖解構**：\n    `【附圖解構：實驗裝置與數據】`\n    `• 裝置組成：所有器材名稱、連接順序與相對位置。`\n    `• 變因設定：操縱變因、控制變因、應變變因。`\n    `• 數據讀取：圖表坐標軸名稱、單位、刻度與每一個數據點數值，轉為 Markdown 表格。`\n- **生物與地科圖**：構造圖標號（甲、乙、丙…）逐一對應名稱；天氣圖、地質剖面圖保留圖例與數值。")},
@@ -1622,6 +1623,7 @@ function buildPrompt(){
   const {d,s,b} = cur();
   const n = b.s2 ? 3 : 2;
   let out = b.intro + "\n\n" + b.s1 + (b.s2 ? "\n\n" + b.s2 : "") + "\n\n### " + n + ". " + s.s.t + "\n" + s.s.b + "\n";
+  (s.inc||[]).forEach(id=>{ if(XID[id]) out += extraOf(XID[id]).text + "\n"; });   // 本科目內建的需求
   const extra = customFor(dIdx,sIdx);
   if(extra.length) out += "- **【使用者外加注重事項】**：除上述規範外，請特別注重「" + extra.join("」、「") + "」，轉譯時須完整保留相關內容與細節，並以粗體或獨立條列明確標示，不可省略或概略帶過。\n";
   out += "\n";
